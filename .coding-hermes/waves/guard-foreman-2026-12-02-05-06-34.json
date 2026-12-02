@@ -1,0 +1,39 @@
+{
+  "tick_id": "guard-foreman-2026-12-02-05-06-34",
+  "base_sha": "677d323b049a225fe419a976b2982b1391b63b64",
+  "wave_budget": 12,
+  "workers": [],
+  "serial_direct": [
+    {
+      "task_id": "INT-HYGIENE-2",
+      "mode": "foreman-direct",
+      "reason": "trivial one-file .gitignore change; board had 0 open rows at tick start, row filed by this tick from a discovered ownership-gate finding (untracked goreleaser dist/ output, provenance dist/metadata.json commit 1f95f9b snapshot build 2026-11-30)"
+    }
+  ],
+  "open_row_classification": [],
+  "gate_results_pending": false,
+  "ci_state": {
+    "repo": "trouble-agent/guard",
+    "latest_observed": "677d323b success 2026-12-02T04:51:27Z (exact-head: yes)",
+    "landing_commit": "d7d66b4340c1 success (exact headSha match, 2026-12-02T05:28:47Z)"
+  },
+  "judge_lane": "contended (2 sibling gitreins judge procs: CF-260 pid 622404, CF-296 pid 847873); tier1-only close per no-third-judge rule",
+  "next_action": "done; follow-up: raise guards.hook_timeout above guards.test_timeout in .gitreins/config.yaml (fail-open WARN)",
+  "gate_results": {
+    "build": "rc=0 (bin/guardd v0.2.0)",
+    "vet": "rc=0",
+    "gofmt": "clean",
+    "docs_check": "PASS",
+    "go_test_count1": "ok 4 packages (3.5s/4.0s heaviest)",
+    "gitleaks": "tier1 secrets arm PASS"
+  },
+  "verdict": {
+    "run_dir": "fcb88f17",
+    "verdict_id": "19e50219",
+    "passed": true,
+    "tier2_skipped": true,
+    "commit": "d7d66b4340c16d9dc42adc733e7f5c9055d75af3",
+    "fingerprint": "c91035feff6175c5aa2112f290788f234035ca95ab120a95f3b30569a335ee49",
+    "task_complete": "8a79e2fc PASS tier1-only"
+  }
+}
