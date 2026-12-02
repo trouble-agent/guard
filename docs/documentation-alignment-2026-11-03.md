@@ -6,7 +6,13 @@ moved on.
 
 **Verified HEAD:** `ce2a86c` (`origin/main`, 2026-11-03)
 **Last code change:** 2026-10-28
-**Released artifact:** `v0.1.0`, published 2026-10-02T19:28:24Z
+**Released artifact at this snapshot:** `v0.1.0`, published 2026-10-02T19:28:24Z
+
+> **Superseded 2026-11-30 (release-state portion).** `v0.2.0` was cut and
+> published on 2026-11-30 at commit
+> `34a8325840761de3afafeec8b51114e73bafb0dc`. Everything else in this document
+> remains the 2026-11-03 alignment snapshot; see the current README for the
+> live release surface.
 
 If you are reading a doc dated **before 2026-11-03**, treat its "current state"
 claims as a historical snapshot, not as the product.

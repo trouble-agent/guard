@@ -6,13 +6,18 @@ in git and cut with goreleaser.
 
 ## [Unreleased]
 
-No release has been cut since v0.1.0 (2026-10-02): there is no `v0.2.0` tag, no
-GitHub release and no Go module version for it, so everything below is
-unreleased work. The counts are dated to commit `9ac7337` (2026-11-18) and
-derived by conventional-commit subject over `v0.1.0..HEAD` — `git rev-list
---count` gives 429 commits, `^feat(\(|:)` 5 features and `^fix(\(|:)` 29 fixes —
-because that range grows with every commit and an undated count goes stale on
-the next one. No breaking changes.
+No changes have been recorded since `v0.2.0` (2026-11-30).
+
+## [0.2.0] - 2026-11-30
+
+This is the first tagged release since v0.1.0 (2026-10-02); it was published
+as a GitHub Release with `guard-linux-amd64.tar.gz`,
+`guard-linux-arm64.tar.gz`, and `checksums.txt`. The cumulative release notes
+below cover the work in the `v0.1.0..v0.2.0` range. The counts are dated to
+commit `9ac7337` (2026-11-18) and derived by conventional-commit subject over
+`v0.1.0..HEAD` — `git rev-list --count` gives 429 commits, `^feat(\(|:)` 5
+features and `^fix(\(|:)` 29 fixes — because that range grows with every
+commit and an undated count goes stale on the next one. No breaking changes.
 
 ### Added
 
@@ -100,4 +105,5 @@ the next one. No breaking changes.
 ch:trace row=REL-GUARD-006 spec=CHANGELOG.md#unreleased wave=none:serial-worker test=make-docs-check doc=CHANGELOG.md prompt=none:ephemeral-brief evidence=none:worker-acceptance-output witness=none:ephemeral-acceptance verdict=none:foreman-judge commit=none:foreman-commit memory=none:not-written
 ch:trace row=REL-GUARD-011 spec=CHANGELOG.md#unreleased wave=.coding-hermes/waves/guard-foreman-2026-11-15-16-29-26.json#REL-GUARD-011 test=make-docs-check doc=CHANGELOG.md evidence=none:worker-branch witness=none:worker-branch verdict=none:pending-tier2 commit=none:worker-commit memory=none:not-written
 
-[Unreleased]: https://github.com/trouble-agent/guard/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/trouble-agent/guard/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/trouble-agent/guard/compare/v0.1.0...v0.2.0

@@ -116,30 +116,22 @@ message in ──▶ normalise ──▶ classify ──▶ policy ──▶ rou
 
 Tagged releases ship static Linux binaries built by
 `.github/workflows/release.yml` (GoReleaser). See GitHub Releases for tagged
-versions: https://github.com/trouble-agent/guard/releases (first release:
+versions: https://github.com/trouble-agent/guard/releases (latest:
+[v0.2.0](https://github.com/trouble-agent/guard/releases/tag/v0.2.0),
+published 2026-11-30; first:
 [v0.1.0](https://github.com/trouble-agent/guard/releases/tag/v0.1.0),
-2026-10-02; assets: `guard-linux-amd64.tar.gz`, `guard-linux-arm64.tar.gz`,
-`checksums.txt`).
+published 2026-10-02). Both releases share the asset names
+`guard-linux-amd64.tar.gz`, `guard-linux-arm64.tar.gz`, and `checksums.txt`.
 
-> **Released-artifact notice (2026-10-17, updated 2026-10-20).** The only
-> tagged release, **v0.1.0** (2026-10-02), predates four user-facing contracts
-> added since it was cut, and the README bundled in its tarball (153 lines)
-> documents that older binary, not this one. The released binary lacks the
-> `GUARD_EGRESS_ENABLED` classifier egress kill switch, the CLI exit-code
-> contract (`rc=2` on a fail-closed error, `rc=0` on a classified run), server
-> token precedence (`GUARD_TOKEN` env > `-tokenfile` > `-token`), and the
-> normalization-attribution semantics represented by
-> `load_bearing_normalizations` (what actually drove the verdict,
-> GUARD-DF-002). It does include the default local-only `-serve` binding and
-> its channel-selection CLI option; those are not gaps in the released
-> artifact. The released binary also predates the Go `net/http` security fix
-> GO-2026-6617 (SEC-GO-1269). The tarball's bundled README is a snapshot frozen
-> at tag time and cannot be corrected in place — cutting a release is an owner
-> decision — so the standing warning lives in the v0.1.0 release notes and in
-> this notice until the next tag. **Build from source (Quick Start above)** to
-> get the contracts documented here — the notice is removed by the next tagged
-> release (v0.2.0 is proposed in
-> [release readiness](docs/release-readiness-2026-10-04.md)).
+> **Version floor.** `v0.1.0` predates the `GUARD_EGRESS_ENABLED` classifier
+> egress kill switch, the CLI exit-code contract (`rc=2` on a fail-closed
+> error, `rc=0` on a classified run), server token precedence (`GUARD_TOKEN`
+> env > `-tokenfile` > `-token`), and the normalization-attribution semantics
+> represented by `load_bearing_normalizations` (GUARD-DF-002), and it predates
+> the Go `net/http` security fix GO-2026-6617 (SEC-GO-1269). Use `v0.2.0` or a
+> later tag instead of `v0.1.0`. Even the newest tag is a snapshot: **build
+> from source (Quick Start above)** when you need the exact contracts
+> documented at `main`.
 
 ```bash
 curl -sL -o guard-linux-amd64.tar.gz \
@@ -152,12 +144,13 @@ tar xzf guard-linux-amd64.tar.gz
 ```
 
 Each tarball contains `guardd`, the README, and the LICENSE. **A released
-binary is NOT interchangeable with a source build** — the notice above lists
-the contracts it lacks — so prefer building from source (Quick Start above)
-for the current contract set, and for other platforms. Running a released
-binary when you accept the older contract set: pipe a message through
-`guardd`, or serve it with `guardd -serve` (token and bind-address setup in
-**Quick Start** above).
+binary is NOT interchangeable with a source build** — it is a snapshot of the
+contract set at its tag, while `main` may be newer. `v0.1.0` in particular
+predates the contracts listed in the version-floor note above. Prefer building
+from source (Quick Start above) for the current contract set and for other
+platforms. Running a released binary when you accept its contract set: pipe a
+message through `guardd`, or serve it with `guardd -serve` (token and
+bind-address setup in **Quick Start** above).
 
 Agent-facing usage notes (prerequisites, key load order, the `errored`
 verdict contract): see [skills/guard-usage/SKILL.md](skills/guard-usage/SKILL.md).
@@ -694,8 +687,8 @@ you need to attribute a running service to a release.
 - [Threshold calibration](docs/threshold-calibration.md) — measured
   precision/recall of the default policy bands on a labelled corpus; the
   numbers behind the accuracy and near-threshold claims above.
-- [Release readiness](docs/release-readiness-2026-10-04.md) — the 2026-10-04
-  re-verification of the v0.1.0 release: tag/commit linkage, published
+- [Release readiness](docs/release-readiness-2026-10-04.md) — the historical
+  2026-10-04 (v0.1.0-era) re-verification: tag/commit linkage, published
   GitHub Release assets, and checksums.
 - [Historical guard documentation audit](docs/audits/guard-docs-2026-10-16-19-57-44.md) — dated findings and source anchors; the board is the status record.
 - [Traceability doctrine](docs/traceability-doctrine.md) — the repository-local `ch:trace` fields, evidence tiers, witness rules, and close-out shape.

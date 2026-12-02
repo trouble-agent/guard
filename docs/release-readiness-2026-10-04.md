@@ -1,4 +1,9 @@
-# Release readiness re-verification — 2026-10-04
+# Release readiness re-verification — 2026-10-04 (v0.1.0 era)
+
+> **Historical record.** This document re-verifies the `v0.1.0` release as it
+> stood on 2026-10-04. `v0.2.0` was subsequently cut and published on
+> 2026-11-30 at commit `34a8325840761de3afafeec8b51114e73bafb0dc`; use that
+> tag, not the proposed version below, for the current published artifact.
 
 Repository: `trouble-agent/guard`
 Verified HEAD: `812f092580931db80aec2837496426bf094d940a`
