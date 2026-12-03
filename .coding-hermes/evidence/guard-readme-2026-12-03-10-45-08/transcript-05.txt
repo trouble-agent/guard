@@ -1,0 +1,88 @@
+=== arm 50: structure census (H2 vs TOC, duplicated commands, CLI table vs --help) ===
+CMD: python3 /home/kara/.hermes/skills/coding-hermes/coding-hermes-readme/scripts/readme-structure-census.py README.md --cli-name guardd
+file=README.md bytes=36563 lines=696
+
+== H2 vs Contents ==
+h2_total=11 contents_bullets=0
+h2_without_toc=11 [(8, 'Quick Start'), (115, 'Install (released binaries)'), (158, 'Testing'), (206, 'Why it exists'), (232, 'The surface (this is the part integrations bind to)'), (388, 'Three consumption shapes'), (577, 'Policy is data, in code'), (613, 'Extending it (the point of the design)'), (624, 'Honest limitations'), (644, 'Build'), (681, 'Further docs')]
+toc_entries_without_heading=[]
+WARN every heading reports NO-TOC -> treat this census as a parser artifact, not a finding
+
+== documented commands ==
+table_rows=8 distinct=8
+documented_more_than_once={}
+rc=0
+=== arm 51: markdown anchors ===
+CMD: python3 /home/kara/.hermes/skills/coding-hermes/coding-hermes-readme/scripts/check-md-anchors.py README.md
+anchors_checked=2 broken=0
+rc=0
+=== arm 52: link check (repo root subject) ===
+CMD: python3 /home/kara/.hermes/skills/coding-hermes/coding-hermes-readme/scripts/readme-link-check.py /home/kara/.hermes/stand-in/readme/guard/tick-2026-12-03-10-45-08/wt
+readme=README.md local_links=9 external_links=2
+line 156 OK      skills/guard-usage/SKILL.md
+line 439 OK      connectors/README.md#http-contract
+line 683 OK      docs/operations.md
+line 684 OK      docs/ADOPTION.md
+line 687 OK      docs/threshold-calibration.md
+line 690 OK      docs/release-readiness-2026-10-04.md
+line 693 OK      docs/audits/guard-docs-2026-10-16-19-57-44.md
+line 694 OK      docs/traceability-doctrine.md
+line 695 OK      connectors/README.md
+line 120 200 https://github.com/trouble-agent/guard/releases/tag/v0.2.0  <- https://github.com/trouble-agent/guard/releases/tag/v0.2.0
+line 122 200 https://github.com/trouble-agent/guard/releases/tag/v0.1.0  <- https://github.com/trouble-agent/guard/releases/tag/v0.1.0
+local_missing=0 external_non_200=0
+rc=0
+=== arm 53: linked docs exist at the published tip ===
+OK   docs/operations.md
+OK   docs/ADOPTION.md
+OK   docs/threshold-calibration.md
+OK   docs/release-readiness-2026-10-04.md
+OK   docs/audits/guard-docs-2026-10-16-19-57-44.md
+OK   docs/traceability-doctrine.md
+OK   connectors/README.md
+OK   skills/guard-usage/SKILL.md
+--- connectors/README.md http-contract anchor ---
+1:# Connectors
+8:## The contract (all connectors speak this)
+61:## HTTP contract
+116:## Operational knobs (endpoint, token, timeout, source/channel)
+196:## Exit codes (two schemes — do not mix them)
+233:## Available connectors
+246:## Fail-open semantics
+303:## Fail mode — choose per surface, never by default
+340:## Adding a connector (this is the point)
+365:## What NOT to do
+=== arm 54: Makefile VERSION lines cited by README (Makefile:2,8) ===
+BINARY_NAME := guardd
+VERSION ?= v0.2.0
+
+.PHONY: build test vet lint release docs-check print-go-directive
+
+build:
+	mkdir -p bin
+	go build -ldflags "-X main.version=$(VERSION)" -o bin/$(BINARY_NAME) ./cmd/guardd
+	# Note: client/ is a library package (no main); only cmd/guardd produces a binary.
+
+=== arm 55: README jq-four-times claim vs docs-check recipe ===
+32:	command -v jq >/dev/null 2>&1 \
+33:	  || { echo "docs-check FAIL: jq was not found on PATH — this target shells out to jq (four times) to compare verdict JSON. Install jq and re-run (see README Prerequisites, GUARD-DF-004)."; exit 1; }; \
+87:	if ! jq -S . "$$TMPHOME/readme_expected.json" > "$$TMPHOME/expected.sorted.json" 2>/dev/null; then \
+89:	  jq -S . "$$TMPHOME/readme_expected.stripped.json" > "$$TMPHOME/expected.sorted.json" 2>/dev/null \
+92:	jq -S . "$$OUT" > "$$TMPHOME/actual.sorted.json" \
+105:	jq -e '.decision == "block" and .errored == true and (.reason | contains("fail-closed"))' "$$TMPHOME/empty.json" > /dev/null \
+=== arm 56: external release links (final URL + status) ===
+CMD: curl -sSL -o /dev/null -w '%{http_code} %{url_effective}' https://github.com/trouble-agent/guard/releases
+200 https://github.com/trouble-agent/guard/releases
+CMD: curl -sSL -o /dev/null -w '%{http_code} %{url_effective}' https://github.com/trouble-agent/guard/releases/tag/v0.2.0
+200 https://github.com/trouble-agent/guard/releases/tag/v0.2.0
+CMD: curl -sSL -o /dev/null -w '%{http_code} %{url_effective}' https://github.com/trouble-agent/guard/releases/tag/v0.1.0
+200 https://github.com/trouble-agent/guard/releases/tag/v0.1.0
+=== arm 57: README Go-version claim vs go.mod (docs-check covers; direct read) ===
+3:go 1.26.11
+12:- **Go ≥ 1.26.11** to build (the repo itself declares Go 1.26.11 in `go.mod`).
+=== arm 58: changelog heading vs README release claims ===
+7:## [Unreleased]
+11:## [0.2.0] - 2026-11-30
+121:published 2026-11-30; first:
+123:published 2026-10-02). Both releases share the asset names
+=== arm set 05 complete ===

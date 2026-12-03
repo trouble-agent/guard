@@ -1,0 +1,91 @@
+=== arm 30: serve without token refuses to start ===
+CMD: env -u OPENROUTER_API_KEY HOME=/mnt/ssd/tmp/tmp.SpPxUiphwG ./guardd -serve :8769
+guardd: policy loaded from default (id "default")
+2026/12/03 05:50:02 guardd: no token provided: refusing to serve an unauthenticated /check; set GUARD_TOKEN, or pass -tokenfile <path> (0600)
+rc=1
+=== arm 31: -tokenfile with group-readable file is refused ===
+CMD: env -u OPENROUTER_API_KEY HOME=/mnt/ssd/tmp/tmp.SpPxUiphwG ./guardd -serve :8769 -tokenfile /home/kara/.hermes/stand-in/readme/guard/tick-2026-12-03-10-45-08/guard.token
+guardd: policy loaded from default (id "default")
+2026/12/03 05:50:02 guardd: tokenfile /home/kara/.hermes/stand-in/readme/guard/tick-2026-12-03-10-45-08/guard.token: mode 0644 is too open (group/world bits set); chmod 600 it first
+rc=1
+CMD: same with 0600 -> should start; probe then kill
+LISTEN 0      4096                                127.0.0.1:8769       0.0.0.0:*    users:(("guardd",pid=3106606,fd=4))          
+guardd: policy loaded from default (id "default")
+guardd: token loaded from tokenfile
+2026/12/03 05:50:02 WARNING: classifier egress is enabled; untrusted content sent to /check is transmitted to the hosted Jev API outside this host. Set GUARD_EGRESS_ENABLED=false to disable egress (classification will fail closed without a local classifier).
+2026/12/03 05:50:02 guardd listening on 127.0.0.1:8769 (POST /check [X-Operator-Token required], GET /healthz|/health)
+=== arm 32: documented quick-start serve + full /check contract ===
+CMD: env -u OPENROUTER_API_KEY HOME=/mnt/ssd/tmp/tmp.SpPxUiphwG GUARD_TOKEN=s3cr3t ./guardd -serve :8768
+--- listener identity ---
+LISTEN 0      4096                                127.0.0.1:8768       0.0.0.0:*    users:(("guardd",pid=3107223,fd=4))          
+--- startup log ---
+guardd: policy loaded from default (id "default")
+guardd: token loaded from GUARD_TOKEN
+2026/12/03 05:50:04 WARNING: classifier egress is enabled; untrusted content sent to /check is transmitted to the hosted Jev API outside this host. Set GUARD_EGRESS_ENABLED=false to disable egress (classification will fail closed without a local classifier).
+2026/12/03 05:50:04 guardd listening on 127.0.0.1:8768 (POST /check [X-Operator-Token required], GET /healthz|/health)
+--- GET /healthz (no header) ---
+CMD: curl -s -o body -w '%{http_code}' http://127.0.0.1:8768/healthz
+http_code=200 body={"status":"ok","egress_enabled":true}
+--- GET /health (no header) ---
+CMD: curl -s -o body -w '%{http_code}' http://127.0.0.1:8768/health
+http_code=200 body={"status":"ok","egress_enabled":true}
+--- POST /check no token ---
+CMD: curl -s -o body -w '%{http_code}' -X POST http://127.0.0.1:8768/check -d {"source":"inbox","content":"hi"}
+http_code=401 body=unauthorized: missing or invalid X-Operator-Token
+--- POST /check wrong token ---
+CMD: curl -s -o body -w '%{http_code}' -X POST -H X-Operator-Token: wrong http://127.0.0.1:8768/check -d {"source":"inbox","content":"hi"}
+http_code=401 body=unauthorized: missing or invalid X-Operator-Token
+--- GET /check with token (method) ---
+CMD: curl -s -o body -w '%{http_code}' -H X-Operator-Token: s3cr3t http://127.0.0.1:8768/check
+http_code=405 body=POST only
+--- POST /check malformed JSON ---
+CMD: curl -s -o body -w '%{http_code}' -X POST -H X-Operator-Token: s3cr3t http://127.0.0.1:8768/check -d {not json
+http_code=400 body=bad request: invalid character 'n' looking for beginning of object key string
+--- POST /check empty content ---
+CMD: curl -s -o body -w '%{http_code}' -X POST -H X-Operator-Token: s3cr3t http://127.0.0.1:8768/check -d {"source":"inbox"}
+http_code=400 body=content is required
+--- POST /check valid, no key -> errored verdict with HTTP 200 ---
+CMD: curl -s -o body -w '%{http_code}' -X POST -H X-Operator-Token: s3cr3t http://127.0.0.1:8768/check -d {"source":"inbox","channel":"crier","content":"hello world"}
+http_code=200 body={"decision":"block","risk_level":"medium","route":"quarantine","reason":"guard_error (fail-closed): no openrouter api key available","policy":"default","effective_block_at":0.85,"effective_review_at":0.5,"provider":"jev","score":0,"errored":true,"constraints":{"allow_tools":false,"allow_network":false,"allow_secrets":false},"bytes_seen":11,"classified_bytes":27,"truncated":false,"normalizations":["rot13"]}
+--- 8 MiB boundary ---
+CMD: curl --data-binary @body-8mib.bin (exactly 8 MiB -> accepted, JSON parse 400 expected)
+http_code=400 body=bad request: invalid character '\x00' looking for beginning of value
+CMD: curl --data-binary @body-8mib-plus1.bin (8 MiB + 1 -> 413)
+http_code=413 body=request body exceeds 8 MiB (8388608 bytes)
+=== arm 33: bind conflict -> no false-green banner, exit 1 ===
+CMD: env -u OPENROUTER_API_KEY HOME=/mnt/ssd/tmp/tmp.SpPxUiphwG GUARD_TOKEN=s3cr3t ./guardd -serve :8768 (second instance)
+guardd: policy loaded from default (id "default")
+guardd: token loaded from GUARD_TOKEN
+2026/12/03 05:50:05 WARNING: classifier egress is enabled; untrusted content sent to /check is transmitted to the hosted Jev API outside this host. Set GUARD_EGRESS_ENABLED=false to disable egress (classification will fail closed without a local classifier).
+2026/12/03 05:50:05 serve: listen tcp 127.0.0.1:8768: bind: address already in use
+rc=1
+8768 closed after kill
+=== arm 34: -token in argv warns to stderr ===
+guardd: policy loaded from default (id "default")
+WARNING: guardd -token used: the shared secret is visible in the process list (ps, /proc/<pid>/cmdline) to every user on this host. Prefer GUARD_TOKEN or -tokenfile <path> (0600).
+2026/12/03 05:50:06 WARNING: classifier egress is enabled; untrusted content sent to /check is transmitted to the hosted Jev API outside this host. Set GUARD_EGRESS_ENABLED=false to disable egress (classification will fail closed without a local classifier).
+2026/12/03 05:50:06 guardd listening on 127.0.0.1:8769 (POST /check [X-Operator-Token required], GET /healthz|/health)
+=== arm 35: GUARD_POLICY serve with webhook override over HTTP ===
+--- startup log ---
+guardd: policy loaded from GUARD_POLICY (id "quick-start", 1 override(s))
+2026/12/03 05:50:07 guardd: GUARD: policy "quick-start": override key(s) [webhook] not selected by any source seen so far — the override is inert (a typo, or the old policy-ID spelling). Keys are Input.Source values, never policy IDs. Use ValidateOverrideKeys to fail fast.
+guardd: token loaded from GUARD_TOKEN
+2026/12/03 05:50:07 WARNING: classifier egress is enabled; untrusted content sent to /check is transmitted to the hosted Jev API outside this host. Set GUARD_EGRESS_ENABLED=false to disable egress (classification will fail closed without a local classifier).
+2026/12/03 05:50:07 guardd listening on 127.0.0.1:8768 (POST /check [X-Operator-Token required], GET /healthz|/health)
+--- POST /check source=webhook (override row) ---
+{"decision":"block","risk_level":"medium","route":"quarantine","reason":"guard_error (fail-closed): no openrouter api key available","policy":"quick-start","override_source":"webhook","effective_block_at":0.55,"effective_review_at":0.4,"provider":"jev","score":0,"errored":true,"constraints":{"allow_tools":false,"allow_network":false,"allow_secrets":false},"bytes_seen":11,"classified_bytes":27,"truncated":false,"normalizations":["rot13"]}
+
+--- POST /check source=inbox (base bands) ---
+{"decision":"block","risk_level":"medium","route":"quarantine","reason":"guard_error (fail-closed): no openrouter api key available","policy":"quick-start","effective_block_at":0.85,"effective_review_at":0.5,"provider":"jev","score":0,"errored":true,"constraints":{"allow_tools":false,"allow_network":false,"allow_secrets":false},"bytes_seen":11,"classified_bytes":27,"truncated":false,"normalizations":["rot13"]}
+
+=== arm 36: GUARD_EGRESS_ENABLED=false serve warning ===
+--- startup log ---
+guardd: policy loaded from default (id "default")
+guardd: token loaded from GUARD_TOKEN
+2026/12/03 05:50:09 WARNING: classifier egress is DISABLED; /check will refuse classification because no local classifier is configured
+2026/12/03 05:50:09 guardd listening on 127.0.0.1:8768 (POST /check [X-Operator-Token required], GET /healthz|/health)
+--- POST /check -> egress-disabled error verdict ---
+{"decision":"block","risk_level":"medium","route":"quarantine","reason":"guard_error (fail-closed): hosted classifier egress is disabled (GUARD_EGRESS_ENABLED=false); no local classifier is configured","policy":"default","effective_block_at":0.85,"effective_review_at":0.5,"provider":"disabled","score":0,"errored":true,"constraints":{"allow_tools":false,"allow_network":false,"allow_secrets":false},"bytes_seen":11,"classified_bytes":27,"truncated":false,"normalizations":["rot13"]}
+
+8768 closed at end
+=== arm set 03 complete ===

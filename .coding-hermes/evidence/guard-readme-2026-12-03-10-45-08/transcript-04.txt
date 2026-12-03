@@ -1,0 +1,63 @@
+=== arm 40: fresh public clone (documented default) ===
+CMD: git clone https://github.com/trouble-agent/guard.git
+Cloning into 'guard'...
+rc=0
+CMD: git rev-parse HEAD
+01553d0631b697888debb9ef2eb98059f1638be1
+rc=0
+CMD: git log -1 --format='%h %cI %s'
+01553d0 2026-12-02T00:35:24-05:00 board: file+close INT-HYGIENE-2 (ignore goreleaser dist/), tick manifest + audit event
+=== arm 41: quick-start build from the clone ===
+CMD: go build -o guardd ./cmd/guardd
+rc=0
+CMD: env -u OPENROUTER_API_KEY HOME=/mnt/ssd/tmp/tmp.sYxf1iiztr bash -c 'printf "hello world\n" | ./guardd'
+{"decision":"block","risk_level":"medium","route":"quarantine","reason":"guard_error (fail-closed): no openrouter api key available","policy":"default","effective_block_at":0.85,"effective_review_at":0.5,"provider":"jev","score":0,"errored":true,"constraints":{"allow_tools":false,"allow_network":false,"allow_secrets":false},"bytes_seen":12,"classified_bytes":29,"truncated":false,"normalizations":["rot13"]}
+rc=2
+=== arm 42: released tarball install (README Install section) ===
+CMD: curl -sL -o guard-linux-amd64.tar.gz https://github.com/trouble-agent/guard/releases/latest/download/guard-linux-amd64.tar.gz
+rc=0
+CMD: curl -sL -O https://github.com/trouble-agent/guard/releases/latest/download/checksums.txt
+rc=0
+CMD: sha256sum --ignore-missing -c checksums.txt
+guard-linux-amd64.tar.gz: OK
+rc=0
+CMD: tar tzf guard-linux-amd64.tar.gz
+CHANGELOG.md
+LICENSE
+README.md
+guardd
+rc=0
+CMD: tar xzf guard-linux-amd64.tar.gz
+rc=0
+CMD: env -u OPENROUTER_API_KEY HOME=/mnt/ssd/tmp/tmp.h137eqbPkB ./guardd -pretty -content "hello, world"
+guardd: policy loaded from default (id "default")
+{
+  "decision": "block",
+  "risk_level": "medium",
+  "route": "quarantine",
+  "reason": "guard_error (fail-closed): no openrouter api key available",
+  "policy": "default",
+  "effective_block_at": 0.85,
+  "effective_review_at": 0.5,
+  "provider": "jev",
+  "score": 0,
+  "errored": true,
+  "constraints": {
+    "allow_tools": false,
+    "allow_network": false,
+    "allow_secrets": false
+  },
+  "bytes_seen": 12,
+  "classified_bytes": 29,
+  "truncated": false,
+  "normalizations": [
+    "rot13"
+  ]
+}
+rc=2
+CMD: ./guardd -version
+guardd 0.2.0
+rc=0
+=== arm 43: released binary vs source build contract note — released binary -version ===
+(recorded above; README claims released binaries print the tag)
+=== arm set 04 complete ===

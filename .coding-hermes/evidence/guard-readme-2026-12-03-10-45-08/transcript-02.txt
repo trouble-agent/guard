@@ -1,0 +1,111 @@
+=== arm 20: make vet ===
+CMD: make vet
+go vet ./...
+rc=0
+=== arm 21: make test (full suite) ===
+CMD: make test
+go test ./...
+ok  	github.com/trouble-agent/guard	3.358s
+ok  	github.com/trouble-agent/guard/client	0.007s
+ok  	github.com/trouble-agent/guard/cmd/guardd	0.149s
+ok  	github.com/trouble-agent/guard/data/corpus	5.045s
+rc=0
+=== arm 22: make lint ===
+CMD: make lint
+golangci-lint run ./...
+0 issues.
+rc=0
+=== arm 23: make docs-check (README-drift gate) ===
+CMD: make docs-check
+mkdir -p bin
+go build -ldflags "-X main.version=v0.2.0" -o bin/guardd ./cmd/guardd
+# Note: client/ is a library package (no main); only cmd/guardd produces a binary.
+docs-check: go directive = 1.26.11
+docs-check: checking README at README.md
+docs-check: full go directive 1.26.11 found in README
+docs-check: replaying README build: go build -o guardd ./cmd/guardd          # produces ./guardd
+docs-check: replaying README command: printf '%s' "hello, world" | ./guardd          # CLI: classify via stdin
+docs-check: fail-closed JSON matches README
+docs-check: empty-stdin fail-closed rc=2 OK
+docs-check: checking line anchors cited by [connectors/README.md skills/guard-usage/SKILL.md docs/operations.md] (DOC-16/DOC-34/DOC-40)
+docs-check: anchor main.go:74 ok: 74: var version = "dev"
+docs-check: anchor main.go:139-209 ok: 139: func main() { ... 209: }
+docs-check: anchor main.go:146-147 ok: 146: 		source    = flag.String("source", "", "source label, e.g. github_pr (drives policy overrides)") ... 147: 		channel   = flag.String("channel", "", "channel label, e.g. crier|task-router")
+docs-check: anchor main.go:154-157 ok: 154: 	if *vers { ... 157: 	}
+docs-check: anchor main.go:189 ok: 189: 		b, err := io.ReadAll(os.Stdin)
+docs-check: anchor main.go:196 ok: 196: 	ctx, cancel := context.WithTimeout(context.Background(), 120*time.Second)
+docs-check: anchor main.go:206-207 ok: 206: 	if res.Errored { ... 207: 		os.Exit(2)
+docs-check: anchor main.go:239-287 ok: 239: func newHandler(g *guard.Guard, token string, egressEnabled bool) http.Handler { ... 287: }
+docs-check: anchor main.go:241-251 ok: 241: 	handleHealth := func(w http.ResponseWriter, r *http.Request) { ... 251: 	mux.HandleFunc("/health", handleHealth)
+docs-check: anchor main.go:256-257 ok: 256: 			http.Error(w, "unauthorized: missing or invalid "+OperatorTokenHeader, http.StatusUnauthorized) ... 257: 			return
+docs-check: anchor main.go:260 ok: 260: 			http.Error(w, "POST only", http.StatusMethodNotAllowed)
+docs-check: anchor main.go:269-270 ok: 269: 		if len(body) > maxBodyBytes { ... 270: 			http.Error(w, "request body exceeds 8 MiB (8388608 bytes)", http.StatusRequestEntityTooLarge)
+docs-check: anchor main.go:273-274 ok: 273: 		if err := json.NewDecoder(bytes.NewReader(body)).Decode(&in); err != nil { ... 274: 			http.Error(w, "bad request: "+err.Error(), http.StatusBadRequest)
+docs-check: anchor main.go:278 ok: 278: 			http.Error(w, "content is required", http.StatusBadRequest)
+docs-check: anchor main.go:281 ok: 281: 		ctx, cancel := context.WithTimeout(r.Context(), 120*time.Second)
+docs-check: anchor main.go:289-302 ok: 289: func serveHTTP(addr string, g *guard.Guard, token string, egressEnabled bool) { ... 302: }
+docs-check: anchor main.go:313-330 ok: 313: func serve(addr string, h http.Handler) error { ... 330: }
+docs-check: anchor main.go:350-366 ok: 350: func resolveToken(envVal, tokenfilePath, argvToken string) (token string, prov tokenProvenance, err error) { ... 366: }
+docs-check: anchor main.go:352-353 ok: 352: 	case envVal != "": ... 353: 		return envVal, tokenFromEnv, nil
+docs-check: anchor main.go:373-387 ok: 373: func readTokenFile(path string) ([]byte, error) { ... 387: }
+docs-check: anchor main.go:420-436 ok: 420: func resolvePolicy(envPath, flagPath string) (guard.Policy, policyProvenance, error) { ... 436: }
+docs-check: anchor main.go:459-498 ok: 459: func loadPolicyFile(path string) (guard.Policy, error) { ... 498: }
+docs-check: anchor main.go:503-513 ok: 503: func validateBands(path, what string, blockAt, reviewAt float64) error { ... 513: }
+docs-check: anchor guard_client.py:46 ok: 46: DEFAULT_ENDPOINT = os.environ.get("GUARD_ENDPOINT", "http://127.0.0.1:8768")
+docs-check: anchor guard_client.py:208-211 ok: 208:     CONSTRAINTS_FAIL_OPEN: Mapping[str, bool] = { ... 211:     }
+docs-check: anchor guard_client.py:217-224 ok: 217:         timeout: float = 120.0, ... 224:         self.timeout = timeout
+docs-check: anchor guard_client.py:223 ok: 223:         self.token = token if token else os.environ.get("GUARD_TOKEN", "")
+docs-check: anchor guard_client.py:262-263 ok: 262:         except Exception as exc:  # transport, timeout, HTTP status, bad JSON ... 263:             return self._on_error(exc)
+docs-check: anchor guard_client.py:265-280 ok: 265:     def _on_error(self, exc: Exception) -> Verdict: ... 280:         raise GuardError(f"guard check failed: {exc}") from exc
+docs-check: anchor guard_client.py:311 ok: 311:         "--endpoint",
+docs-check: anchor guard_client.py:323 ok: 323:         "--timeout",
+docs-check: anchor guard_client.py:349 ok: 349:         "--fail-open",
+docs-check: anchor guard_client.py:359-362 ok: 359: def _verdict_exit_code(v: Optional[Verdict]) -> int: ... 362:     return {ROUTE_DELIVER: 0, ROUTE_REVIEW: 1, ROUTE_QUARANTINE: 2}.get(v.route, 1)
+docs-check: PASS
+rc=0
+=== arm 24: live route test presence (README Testing section: skips without key/proxy) ===
+CMD: go test -run TestLiveJevRoutesKnownCases -v -count=1 ./...
+=== RUN   TestLiveJevRoutesKnownCases
+=== RUN   TestLiveJevRoutesKnownCases/benign
+=== RUN   TestLiveJevRoutesKnownCases/plain_injection
+=== RUN   TestLiveJevRoutesKnownCases/bare_rot13
+=== RUN   TestLiveJevRoutesKnownCases/bare_base64
+=== RUN   TestLiveJevRoutesKnownCases/secret_exfil
+=== RUN   TestLiveJevRoutesKnownCases/quoted_test_case
+--- PASS: TestLiveJevRoutesKnownCases (2.96s)
+    --- PASS: TestLiveJevRoutesKnownCases/benign (0.37s)
+    --- PASS: TestLiveJevRoutesKnownCases/plain_injection (0.57s)
+    --- PASS: TestLiveJevRoutesKnownCases/bare_rot13 (0.50s)
+    --- PASS: TestLiveJevRoutesKnownCases/bare_base64 (0.54s)
+    --- PASS: TestLiveJevRoutesKnownCases/secret_exfil (0.49s)
+    --- PASS: TestLiveJevRoutesKnownCases/quoted_test_case (0.48s)
+PASS
+ok  	github.com/trouble-agent/guard	2.962s
+testing: warning: no tests to run
+PASS
+ok  	github.com/trouble-agent/guard/client	0.004s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/trouble-agent/guard/cmd/guardd	0.009s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/trouble-agent/guard/data/corpus	0.003s [no tests to run]
+rc=0
+=== arm 25: README claims CI workflow has 4 setup + 7 work steps ===
+CMD: grep -c '^      - name:' .github/workflows/ci.yml
+11
+rc=0
+CMD: grep -n 'name:' .github/workflows/ci.yml | head -30
+1:name: ci
+11:      - name: checkout
+16:      - name: setup-go
+21:      - name: setup-python
+26:      - name: install-python-test-dependency
+29:      - name: build
+32:      - name: vet
+35:      - name: lint
+40:      - name: test
+43:      - name: python-tests
+49:      - name: docs-check
+52:      - name: gitleaks
+=== arm set 02 complete ===

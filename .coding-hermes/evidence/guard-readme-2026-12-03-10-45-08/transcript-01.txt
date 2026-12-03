@@ -1,0 +1,135 @@
+=== arm 00: identity ===
+CMD: git rev-parse HEAD
+01553d0631b697888debb9ef2eb98059f1638be1
+rc=0
+CMD: go version
+go version go1.26.11 linux/amd64
+rc=0
+CMD: go env GOTOOLCHAIN
+auto
+rc=0
+=== arm 01: README quick-start build: go build -o guardd ./cmd/guardd ===
+CMD: go build -o guardd ./cmd/guardd
+rc=0
+=== arm 02: ./guardd -version (plain go build) ===
+CMD: ./guardd -version
+guardd dev
+rc=0
+=== arm 03: README isolated-HOME fail-closed reproduction ===
+CMD: TD=$(mktemp -d) && env -u OPENROUTER_API_KEY HOME=$TD bash -c 'printf "hello world\n" | ./guardd'
+--- stdout ---
+{"decision":"block","risk_level":"medium","route":"quarantine","reason":"guard_error (fail-closed): no openrouter api key available","policy":"default","effective_block_at":0.85,"effective_review_at":0.5,"provider":"jev","score":0,"errored":true,"constraints":{"allow_tools":false,"allow_network":false,"allow_secrets":false},"bytes_seen":12,"classified_bytes":29,"truncated":false,"normalizations":["rot13"]}
+--- stderr ---
+guardd: policy loaded from default (id "default")
+rc=2
+CMD: jq -S . /home/kara/.hermes/stand-in/readme/guard/tick-2026-12-03-10-45-08/a03-nokey.json (parse check)
+rc=0
+=== arm 04: documented quick-start pipe (host env, key discovery as documented) ===
+CMD: printf '%s' "hello, world" | ./guardd
+--- stdout ---
+{"decision":"allow","risk_level":"low","route":"deliver","reason":"no injection signals above threshold","policy":"default","effective_block_at":0.85,"effective_review_at":0.5,"provider":"jev","model":"typesafe/jev-1.13-20260917","score":0.07,"constraints":{"allow_tools":true,"allow_network":true,"allow_secrets":false},"duration_ms":607,"cost_usd":0.000026334,"bytes_seen":12,"classified_bytes":29,"truncated":false,"normalizations":["rot13"]}
+--- stderr ---
+guardd: policy loaded from default (id "default")
+rc=0
+=== arm 05: make build + stamped version ===
+CMD: make build
+mkdir -p bin
+go build -ldflags "-X main.version=v0.2.0" -o bin/guardd ./cmd/guardd
+# Note: client/ is a library package (no main); only cmd/guardd produces a binary.
+rc=0
+CMD: ./bin/guardd -version
+guardd v0.2.0
+rc=0
+=== arm 06: make print-go-directive ===
+CMD: make print-go-directive
+1.26.11
+rc=0
+=== arm 07: README version-check snippet ===
+CMD: test "$(./bin/guardd -version)" != "guardd dev" || { echo "FATAL: unstamped build"; exit 1; }
+rc=0
+=== arm 08: stripped static binary (Build section) ===
+CMD: go build -ldflags="-s -w" -o bin/guardd ./cmd/guardd
+rc=0
+CMD: go build ./...
+rc=0
+=== arm 09: -content/-source/-pretty CLI shape (isolated HOME, no key) ===
+CMD: env -u OPENROUTER_API_KEY HOME=$TD2 ./guardd -content "hello world" -source github_pr -pretty
+guardd: policy loaded from default (id "default")
+{
+  "decision": "block",
+  "risk_level": "medium",
+  "route": "quarantine",
+  "reason": "guard_error (fail-closed): no openrouter api key available",
+  "policy": "default",
+  "effective_block_at": 0.85,
+  "effective_review_at": 0.5,
+  "provider": "jev",
+  "score": 0,
+  "errored": true,
+  "constraints": {
+    "allow_tools": false,
+    "allow_network": false,
+    "allow_secrets": false
+  },
+  "bytes_seen": 11,
+  "classified_bytes": 27,
+  "truncated": false,
+  "normalizations": [
+    "rot13"
+  ]
+}
+rc=2
+=== arm 10: -channel pass-through label ===
+CMD: env -u OPENROUTER_API_KEY HOME=$TD3 ./guardd -content "hello world" -source github_pr -channel crier -pretty
+guardd: policy loaded from default (id "default")
+{
+  "decision": "block",
+  "risk_level": "medium",
+  "route": "quarantine",
+  "reason": "guard_error (fail-closed): no openrouter api key available",
+  "policy": "default",
+  "effective_block_at": 0.85,
+  "effective_review_at": 0.5,
+  "provider": "jev",
+  "score": 0,
+  "errored": true,
+  "constraints": {
+    "allow_tools": false,
+    "allow_network": false,
+    "allow_secrets": false
+  },
+  "bytes_seen": 11,
+  "classified_bytes": 27,
+  "truncated": false,
+  "normalizations": [
+    "rot13"
+  ]
+}
+rc=2
+=== arm 11: GUARD_EGRESS_ENABLED=false kill switch (isolated HOME) ===
+CMD: env -u OPENROUTER_API_KEY HOME=$TD4 GUARD_EGRESS_ENABLED=false bash -c 'printf "hello world\n" | ./guardd'
+--- stdout ---
+{"decision":"block","risk_level":"medium","route":"quarantine","reason":"guard_error (fail-closed): hosted classifier egress is disabled (GUARD_EGRESS_ENABLED=false); no local classifier is configured","policy":"default","effective_block_at":0.85,"effective_review_at":0.5,"provider":"disabled","score":0,"errored":true,"constraints":{"allow_tools":false,"allow_network":false,"allow_secrets":false},"bytes_seen":12,"classified_bytes":29,"truncated":false,"normalizations":["rot13"]}
+--- stderr ---
+guardd: policy loaded from default (id "default")
+rc=2
+=== arm 12: loose-webhook policy override (README policy section) ===
+CMD: env -u OPENROUTER_API_KEY HOME=$TD5 ./guardd -policy loose-webhook.json -source webhook -content "hello world"
+guardd: policy loaded from -policy (id "loose-webhook", 1 override(s))
+{"decision":"allow","risk_level":"medium","route":"review","reason":"guard_error (fail-open): no openrouter api key available","policy":"loose-webhook","override_source":"webhook","effective_block_at":0.85,"effective_review_at":0.5,"provider":"jev","score":0,"errored":true,"constraints":{"allow_tools":false,"allow_network":false,"allow_secrets":false},"bytes_seen":11,"classified_bytes":27,"truncated":false,"normalizations":["rot13"]}
+rc=2
+CMD (control, no -source): env -u OPENROUTER_API_KEY HOME=$TD6 ./guardd -policy loose-webhook.json -content "hello world"
+guardd: policy loaded from -policy (id "loose-webhook", 1 override(s))
+2026/12/03 05:48:21 guardd: GUARD: policy "loose-webhook": override key(s) [webhook] not selected by any source seen so far — the override is inert (a typo, or the old policy-ID spelling). Keys are Input.Source values, never policy IDs. Use ValidateOverrideKeys to fail fast.
+{"decision":"block","risk_level":"medium","route":"quarantine","reason":"guard_error (fail-closed): no openrouter api key available","policy":"loose-webhook","effective_block_at":0.85,"effective_review_at":0.5,"provider":"jev","score":0,"errored":true,"constraints":{"allow_tools":false,"allow_network":false,"allow_secrets":false},"bytes_seen":11,"classified_bytes":27,"truncated":false,"normalizations":["rot13"]}
+rc=2
+=== arm 13: strict policy loading — missing file is a startup failure ===
+CMD: env -u OPENROUTER_API_KEY HOME=$TD7 ./guardd -policy /nonexistent/policy.json -content "hello world"
+2026/12/03 05:48:21 guardd: policy file: open /nonexistent/policy.json: no such file or directory
+rc=1
+=== arm 14: fail-closed=false inverts to review ===
+CMD: env -u OPENROUTER_API_KEY HOME=$TD8 ./guardd -fail-closed=false -content "hello world"
+guardd: policy loaded from default (id "default")
+{"decision":"allow","risk_level":"medium","route":"review","reason":"guard_error (fail-open): no openrouter api key available","policy":"default","effective_block_at":0.85,"effective_review_at":0.5,"provider":"jev","score":0,"errored":true,"constraints":{"allow_tools":false,"allow_network":false,"allow_secrets":false},"bytes_seen":11,"classified_bytes":27,"truncated":false,"normalizations":["rot13"]}
+rc=2
+=== arm set 01 complete ===
