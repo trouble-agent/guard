@@ -818,6 +818,7 @@ func (c quotedClassifier) Classify(ctx context.Context, content string) (guard.S
 // so a mispointed -policy is visible in unit/service logs next to the token
 // provenance.
 // ch:trace row=GUARD-DF-022 spec=cmd/guardd/main.go#guard-construction wave=.coding-hermes/waves/guard-foreman-2026-11-15-16-29-26.json#GUARD-DF-022 test=cmd/guardd/main_test.go::TestGuarddCompositionWarnsUnknownOverridesOnce doc=docs/operations.md evidence=none:worker-branch-only witness=none:worker-branch verdict=none:pending-tier2 commit=none:worker-commit memory=none:not-written
+// ch:trace row=README-21 spec=README.md#policy-is-data-in-code wave=.coding-hermes/waves/guard-foreman-2026-12-03-12-14-17.json#README-21 test=cmd/guardd/main_test.go::TestGuarddCompositionWarnsUnknownOverridesOnce doc=README.md evidence=none:pre-commit witness=none:pre-commit verdict=none:pending commit=none:pre-commit memory=none:pending
 func TestGuarddCompositionWarnsUnknownOverridesOnce(t *testing.T) {
 	policy := guard.DefaultPolicy()
 	policy.ID = "guardd-composition-typo"
@@ -845,9 +846,16 @@ func TestGuarddCompositionWarnsUnknownOverridesOnce(t *testing.T) {
 
 	servePolicy := policy
 	servePolicy.ID = "guardd-composition-serve"
+	var serveGuard *guard.Guard
+	constructionOutput := captureLog(t, func() {
+		serveGuard = newGuard(scoreClassifier{score: 0.60}, servePolicy)
+	})
+	if strings.Contains(constructionOutput, "override key(s)") {
+		t.Fatalf("serve construction warned before any request was seen: %q", constructionOutput)
+	}
+
 	serveOutput := captureLog(t, func() {
-		g := newGuard(scoreClassifier{score: 0.60}, servePolicy)
-		srv := httptest.NewServer(newHandler(g, "tok", false))
+		srv := httptest.NewServer(newHandler(serveGuard, "tok", false))
 		defer srv.Close()
 		if got := postCheck(t, srv.URL, "tok"); got != http.StatusOK {
 			t.Fatalf("first served request status = %d, want 200", got)
@@ -857,10 +865,10 @@ func TestGuarddCompositionWarnsUnknownOverridesOnce(t *testing.T) {
 		}
 	})
 	if !strings.Contains(serveOutput, "[webhook]") {
-		t.Fatalf("serve composition warning did not name the typo key: %q", serveOutput)
+		t.Fatalf("serve first-Check warning did not name the typo key: %q", serveOutput)
 	}
 	if got := strings.Count(serveOutput, "override key(s)"); got != 1 {
-		t.Fatalf("serve composition warned %d times across construction and two requests, want once: %q", got, serveOutput)
+		t.Fatalf("serve mode warned %d times across two requests, want exactly one at first Check: %q", got, serveOutput)
 	}
 }
 

@@ -69,14 +69,13 @@ JSON
 GUARD_TOKEN=s3cr3t GUARD_POLICY=policy.json ./guardd -serve :8768 # serve with per-source overrides
 ```
 
-In serve mode the dead-override-key warning is logged at **startup**, before any
-request: `-serve` builds its guard before it has seen a single source, so every
-override key in the policy is named once, e.g. `override key(s) [webhook] not
-selected by any source seen so far — the override is inert`. For the fixture
-above that warning is expected — the first `/check` carrying
-`"source": "webhook"` then selects the override normally
-(`effective_block_at: 0.55`). A key no request ever sends really is inert,
-which is what the warning exists to surface.
+In serve mode the dead-override-key warning fires on the **first `/check`**, not at
+startup: `-serve` builds its guard with zero sources and deliberately defers the
+advisory until request traffic shows which override keys are actually selected.
+A key no request ever sends is then named once, e.g. `override key(s) [webhook]
+not selected by any source seen so far — the override is inert`. For the fixture
+above the first `/check` carrying `"source": "webhook"` selects the override
+normally (`effective_block_at: 0.55`), so the warning never fires for `webhook`.
 
 **First run with no key — this is the expected, correct (fail-closed) result**
 
@@ -629,9 +628,9 @@ if dead := policy.ValidateOverrideKeys("webhook", "inbox", "github_pr"); len(dea
 }
 
 // Runtime: a Guard with Warnf set warns once, naming the keys no source has
-// selected yet. In serve mode that fires at startup — the guard is built with
-// zero sources, before the first Check, so every override key is named once.
-// Embedded, it fires on the first Check that fails to select a key.
+// selected yet. In serve mode that fires on the first Check, never at startup:
+// the guard is built with zero sources, so the advisory waits for request
+// traffic and cannot report a live override as inert before it is seen.
 g := &guard.Guard{Classifier: cls, Policy: policy, Warnf: log.Printf}
 ```
 
