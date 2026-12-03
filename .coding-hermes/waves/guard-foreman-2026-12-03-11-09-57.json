@@ -1,0 +1,65 @@
+{
+  "tick_id": "guard-foreman-2026-12-03-11-09-57",
+  "base_sha": "a6e529e634cfc7b5ec6cfc5960a729a03203759d",
+  "wave_budget": 12,
+  "workers": [
+    {
+      "task_id": "README-cluster",
+      "rows": ["README-17", "README-18", "README-19", "README-20"],
+      "worktree": "/home/kara/worktrees/guard-README-cluster",
+      "branch": "wt/README-cluster",
+      "base": "origin/main",
+      "base_sha": "a6e529e634cfc7b5ec6cfc5960a729a03203759d",
+      "model": "z-ai/glm-5.3-flashx",
+      "provider": "commandcode",
+      "mode": "serial-single-worker"
+    }
+  ],
+  "wave_composition": {
+    "ready_rows": 4,
+    "independent_rows": 0,
+    "decision": "serial-single-worker",
+    "reason": "README-17, README-18, README-19 and README-20 are all documentation corrections whose entire fix surface is README.md. Four worktrees would produce four conflicting edits to one file, so the rows are not mutually independent and a parallel wave is not composable; one worker owns the single change."
+  },
+  "recovery": {
+    "recovered_manifest": ".coding-hermes/waves/guard-foreman-2026-12-02-05-06-34.json",
+    "verdict": "EMPTY_WAVE_CONFIRMED",
+    "detail": "0 workers, 1 foreman-direct row (INT-HYGIENE-2) already on main at d7d66b43 with a tier1-only PASS verdict (fcb88f17) and a success CI run; worktree guard-DOC-46 reaped (patch upstream by identical patch-id, landed as d80aeab), merged branch wt/DOC-45 deleted, unstamped manifest stamped status=recovered with finished_at."
+  },
+  "open_row_classification": [
+    {
+      "id": "README-17",
+      "class": "dispatchable-doc",
+      "premise_verified_at_tip": "README.md:671 still claims the goreleaser row prints 'guardd v0.2.0' for tag v0.2.0"
+    },
+    {
+      "id": "README-18",
+      "class": "dispatchable-doc",
+      "premise_verified_at_tip": "README.md:146 still says 'Each tarball contains guardd, the README, and the LICENSE' with no CHANGELOG.md"
+    },
+    {
+      "id": "README-19",
+      "class": "dispatchable-doc",
+      "premise_verified_at_tip": "README.md:608-610 still documents the warning as firing on the first failed Check; serve mode warns at startup"
+    },
+    {
+      "id": "README-20",
+      "class": "dispatchable-doc",
+      "premise_verified_at_tip": "grep for a Contents/Table of contents section returns nothing; 696 lines, 11 H2 headings"
+    }
+  ],
+  "gate_results": {
+    "build": "make build rc=0 (bin/guardd, -X main.version=v0.2.0)",
+    "vet": "go vet ./... rc=0",
+    "gofmt": "gofmt -l . clean",
+    "go_test_count1": "go test ./... -count=1 ok 4 packages (guard 3.464s, client 0.013s, cmd/guardd 0.219s, data/corpus 4.675s)",
+    "docs_check": "make docs-check PASS",
+    "boardctl_validate": "RESULT: OK (79 legacy warnings, pre-existing)"
+  },
+  "ci_state": {
+    "repo": "trouble-agent/guard",
+    "observed": "5 most recent runs all conclusion=success; exact head a6e529e -> success 2026-12-03T11:12:34Z"
+  },
+  "judge_lane": "to be checked at closeout (no sibling gitreins judge observed at tick start)",
+  "next_action": "worker implements README-17..20 in /home/kara/worktrees/guard-README-cluster; foreman merges wt/README-cluster, re-runs gates on the merged tree, mints the GitReins verdict, closes the 4 rows, pushes"
+}

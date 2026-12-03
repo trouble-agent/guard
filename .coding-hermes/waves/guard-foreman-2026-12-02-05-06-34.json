@@ -35,5 +35,45 @@
     "commit": "d7d66b4340c16d9dc42adc733e7f5c9055d75af3",
     "fingerprint": "c91035feff6175c5aa2112f290788f234035ca95ab120a95f3b30569a335ee49",
     "task_complete": "8a79e2fc PASS tier1-only"
+  },
+  "status": "recovered",
+  "finished_at": "2026-12-03T11:31:24Z",
+  "recovery": {
+    "recovering_tick": "guard-foreman-2026-12-03-11-09-57",
+    "verified_at": "2026-12-03T11:31:24Z",
+    "main_sha_at_recovery": "a6e529e634cfc7b5ec6cfc5960a729a03203759d",
+    "roster_verdict": "EMPTY_WAVE_CONFIRMED",
+    "roster_proof": "workers[] is an empty array (length 0, not a numeric count); serial_direct[] names exactly one foreman-direct row (INT-HYGIENE-2). No branch and no registered worktree belonged to this wave beyond that row.",
+    "serial_direct_proof": "INT-HYGIENE-2: commit d7d66b4340c16d9dc42adc733e7f5c9055d75af3 is an ancestor of main (git merge-base --is-ancestor = yes); board row status=complete with that exact commit_hash; persisted verdict .gitreins/history/2026-12-02/fcb88f17/verdict.json carries task_id=INT-HYGIENE-2, passed=true, pass_class=tier1-only, commit=d7d66b43...; exact-head CI run for d7d66b43 = success.",
+    "replacement_work_dispatched": false,
+    "replacement_reason": "No branch, worktree or row from this wave was open. Nothing to re-gate, rebase, fix up or re-dispatch.",
+    "worktree_sweep": {
+      "reaped": [
+        {
+          "path": "/home/kara/worktrees/guard-DOC-46",
+          "branch": "wt/DOC-46",
+          "tip": "0554e1ca425b18fa77b57ee5424b6b79c88ea602",
+          "basis": "clean tracked tree (0 porcelain paths), zero live owners in a uid-scoped /proc cwd census, and git cherry -v main wt/DOC-46 returned '-' meaning the patch is already upstream by identical patch-id; the same change landed as d80aeab (docs: correct Python connector package identity) and board row DOC-46 is complete at d80aeab. Worktree removed, local branch deleted; origin/wt/DOC-46 retained on the remote as evidence.",
+          "patch_identity_proof": "git cherry -v output: '- 0554e1ca docs: correct Python connector package identity. Addresses DOC-46.'"
+        }
+      ],
+      "merged_branch_deleted": [
+        {
+          "branch": "wt/DOC-45",
+          "tip": "4da2bea",
+          "basis": "git rev-list --count main..wt/DOC-45 = 0 (already merged); worktree already gone; git branch -d succeeded (ancestry check passed)"
+        }
+      ],
+      "preserved": [
+        "wt/DOC-40 and the remaining historical wt/* branches are not part of this wave; left untouched as evidence."
+      ],
+      "cwd_census": "uid-scoped /proc scan: checked_own=198, hits=0 against the DOC-46 worktree path; 5 own-uid processes had unreadable cwd (krakend run, systemd --user, sd-pam, ssh-agent -D, one zombie) — all daemons or dead processes in separate namespaces, none a shell in the worktree. Census complete for shell/worker-class processes."
+    },
+    "state_store_reconciliation": {
+      "board": "152 complete / 4 pending at recovery; the 4 pending rows (README-17..20) were filed by the guard-readme lane at 2026-12-03T10:58:18Z, after this wave, and are not this wave's rows.",
+      "wave_manifests": "Only this manifest was named by the scheduler block and left unstamped. A legacy set of older guard manifests also lacks status/finished_at (Oct-Nov); they were NOT rewritten — their worker commits are ancestors of main where recorded (e.g. GUARD-DF-016/017 landed) and their boards are closed, so their closure is preserved rather than restamped.",
+      "gitreins_tasks": "13 non-terminal records (GUARD-DF-004..014, REVIEW-GUARD-004, GUARD-DF-009-R2, CAL-cluster). 12 join to board rows that are already complete = stale residue from judge runs killed mid-flight; recorded, not created/completed/deleted on this recovery tick. CAL-cluster has NO board row — flagged for a dedicated reconciliation pass."
+    },
+    "ci_state_at_recovery": "trouble-agent/guard: last 5 runs all conclusion=success; head a6e529e (current main) success at 2026-12-03T11:12:34Z."
   }
 }
