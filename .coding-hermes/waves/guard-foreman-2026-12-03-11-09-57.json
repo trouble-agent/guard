@@ -60,6 +60,38 @@
     "repo": "trouble-agent/guard",
     "observed": "5 most recent runs all conclusion=success; exact head a6e529e -> success 2026-12-03T11:12:34Z"
   },
-  "judge_lane": "to be checked at closeout (no sibling gitreins judge observed at tick start)",
-  "next_action": "worker implements README-17..20 in /home/kara/worktrees/guard-README-cluster; foreman merges wt/README-cluster, re-runs gates on the merged tree, mints the GitReins verdict, closes the 4 rows, pushes"
+  "judge_lane": "contended at mint time: 4 sibling gitreins judges live in other repos (DEP-DUCKBRAIN-001, CF-193, DF-069, INT-CI-100) plus load_1m 21.95 on 16 cpus; every verdict minted tier-1-only (--skip-tier2) per the no-third-judge rule",
+  "next_action": "none; all four rows closed. Follow-ups recorded in the outcome block.",
+  "status": "complete",
+  "finished_at": "2026-12-03T12:12:00Z",
+  "outcome": {
+    "implementation": "foreman-direct, not a worker. Dispatch was attempted with the pinned seat (z-ai/glm-5.3-flashx @ commandcode) via `hermes chat --query-file ... -s coding-hermes-worker,coding-hermes-traceability -Q` from the worktree; the gateway answered 'Gateway did not answer session.create. Your message was not sent'. Root cause: /home/kara/.hermes/state.db is 56 GB with a 675 MB WAL (the known storage-lock failure at session.create); gateway /health still reports ok. The HTTP /v1/responses fallback enters the same session.create path, so it was not cycled. No worker ever ran and no worker seat was consumed.",
+    "worker_seat_verified": false,
+    "commit": "962ec022c0e07c3572aec338b02de291eb899767",
+    "changed_files": ["README.md (+29/-4)"],
+    "merge": "branch cut at a6e529e, rebased onto a58661b (my board commit) after fetch, fast-forward merged; linear history, no merge commit",
+    "gates_on_merged_main": {
+      "make build": "rc=0",
+      "go vet ./...": "rc=0",
+      "make docs-check": "PASS",
+      "gofmt -l .": "clean",
+      "go test ./... -count=1": "ok 4 packages (guard 5.861s, client 0.006s, cmd/guardd 0.132s, data/corpus 3.832s)",
+      "check-md-anchors.py README.md": "anchors_checked=13 broken=0"
+    },
+    "verdicts": [
+      {"row": "README-17", "run": "2392c04a", "passed": true, "pass_class": "tier1-only", "commit": "962ec02"},
+      {"row": "README-18", "run": "2a59ef43", "passed": true, "pass_class": "tier1-only", "commit": "962ec02"},
+      {"row": "README-19", "run": "248763c0", "passed": true, "pass_class": "tier1-only", "commit": "962ec02"},
+      {"row": "README-20", "run": "546e6b49", "passed": true, "pass_class": "tier1-only", "commit": "962ec02"},
+      {"row": "README-cluster (umbrella, no board row)", "run": "c53908ed", "passed": true, "pass_class": "tier1-only", "commit": "962ec02", "note": "umbrella task created for the whole cluster; deleted after the per-row tasks took over the lifecycle. Its verdict persists in .gitreins/history/2026-12-03/c53908ed/ as tick evidence."}
+    ],
+    "live_behaviour_check": "serve-mode startup warning re-measured on the built binary before the documentation was written: 'guardd: GUARD: policy \"quick-start\": override key(s) [webhook] not selected by any source seen so far — the override is inert' logged before the listening line",
+    "ci": "962ec022 success (exact head); a58661b4 (board commit) success",
+    "worktree": "reaped after ff-merge; branch wt/README-cluster deleted",
+    "follow_ups": [
+      "Product question from README-19: should serve mode defer the dead-override warning to the first Check instead of warning at startup with zero sources? Not changed under a docs row; needs a product row.",
+      "gitreins residue: CAL-cluster is in_progress with no board row (pre-existing).",
+      "state.db is 56 GB with a 675 MB WAL and blocks session.create: worker dispatch on this host is dead until an owner-gated vacuum/restart."
+    ]
+  }
 }
