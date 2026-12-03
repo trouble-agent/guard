@@ -5,6 +5,20 @@ callers: crier (Go, in-process), task-router (Python, over HTTP), shell scripts
 (piped through the CLI). The contract is deliberately the same shape crier's
 `internal/guard` already speaks, so adopting it is not a second dialect.
 
+## Contents
+
+- [Quick Start](#quick-start)
+- [Install (released binaries)](#install-released-binaries)
+- [Testing](#testing)
+- [Why it exists](#why-it-exists)
+- [The surface](#the-surface-this-is-the-part-integrations-bind-to)
+- [Three consumption shapes](#three-consumption-shapes)
+- [Policy is data, in code](#policy-is-data-in-code)
+- [Extending it](#extending-it-the-point-of-the-design)
+- [Honest limitations](#honest-limitations)
+- [Build](#build)
+- [Further docs](#further-docs)
+
 ## Quick Start
 
 **Prerequisites**
@@ -54,6 +68,15 @@ cat > policy.json <<'JSON'                       # create a per-source policy fi
 JSON
 GUARD_TOKEN=s3cr3t GUARD_POLICY=policy.json ./guardd -serve :8768 # serve with per-source overrides
 ```
+
+In serve mode the dead-override-key warning is logged at **startup**, before any
+request: `-serve` builds its guard before it has seen a single source, so every
+override key in the policy is named once, e.g. `override key(s) [webhook] not
+selected by any source seen so far — the override is inert`. For the fixture
+above that warning is expected — the first `/check` carrying
+`"source": "webhook"` then selects the override normally
+(`effective_block_at: 0.55`). A key no request ever sends really is inert,
+which is what the warning exists to surface.
 
 **First run with no key — this is the expected, correct (fail-closed) result**
 
@@ -143,7 +166,7 @@ tar xzf guard-linux-amd64.tar.gz
 ./guardd -pretty -content "hello, world"   # verify the binary runs
 ```
 
-Each tarball contains `guardd`, the README, and the LICENSE. **A released
+Each tarball contains `guardd`, the README, the LICENSE, and the CHANGELOG. **A released
 binary is NOT interchangeable with a source build** — it is a snapshot of the
 contract set at its tag, while `main` may be newer. `v0.1.0` in particular
 predates the contracts listed in the version-floor note above. Prefer building
@@ -605,8 +628,10 @@ if dead := policy.ValidateOverrideKeys("webhook", "inbox", "github_pr"); len(dea
     return fmt.Errorf("policy %s: override keys %v match no source", policy.ID, dead)
 }
 
-// Runtime: a Guard with Warnf set warns once, naming the dead keys, the
-// first time a Check fails to select a key.
+// Runtime: a Guard with Warnf set warns once, naming the keys no source has
+// selected yet. In serve mode that fires at startup — the guard is built with
+// zero sources, before the first Check, so every override key is named once.
+// Embedded, it fires on the first Check that fails to select a key.
 g := &guard.Guard{Classifier: cls, Policy: policy, Warnf: log.Printf}
 ```
 
@@ -668,7 +693,7 @@ runtime:
 | Built by | ldflags injection | `guardd -version` prints |
 |---|---|---|
 | `make build` | `-X main.version=$(VERSION)`, with `VERSION ?= v0.2.0` (`Makefile:2,8`) | `guardd v0.2.0` |
-| goreleaser (`.github/workflows/release.yml`) | `-s -w -X main.version={{.Version}}` (`.goreleaser.yaml`) | `guardd v0.2.0` for tag `v0.2.0` |
+| goreleaser (`.github/workflows/release.yml`) | `-s -w -X main.version={{.Version}}` (`.goreleaser.yaml`) | `guardd 0.2.0` for tag `v0.2.0` — `{{.Version}}` strips the tag's leading `v` |
 | plain `go build` / `go build ./...` / `go run` | none | `guardd dev` |
 
 So `guardd dev` means "compiled by hand without ldflags", not "version
