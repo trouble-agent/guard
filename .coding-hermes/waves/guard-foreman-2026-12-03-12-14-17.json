@@ -1,0 +1,41 @@
+{
+  "tick_id": "guard-foreman-2026-12-03-12-14-17",
+  "base_sha": "b8c55721c89d84e32bde927182c687d8d1b68ca6",
+  "wave_budget": 12,
+  "workers": [
+    {
+      "task_id": "README-21",
+      "rows": ["README-21"],
+      "worktree": "/home/kara/worktrees/guard-README-21",
+      "branch": "wt/README-21",
+      "base": "origin/main",
+      "base_sha": "b8c55721c89d84e32bde927182c687d8d1b68ca6",
+      "model": "z-ai/glm-5.3-flashx",
+      "provider": "commandcode",
+      "mode": "serial-single-worker",
+      "brief": "/home/kara/.hermes/cache/scratch/guard-tick-2026-12-03-12-14-17/README-21-brief.md"
+    }
+  ],
+  "wave_composition": {
+    "ready_rows": 1,
+    "independent_rows": 1,
+    "decision": "serial-single-worker",
+    "reason": "boardctl ready reports exactly one dispatchable row (README-21); WAVE_BUDGET=12 but the independent ready set has size 1, so a singleton wave is the complete wave."
+  },
+  "open_row_classification": [
+    {
+      "id": "README-21",
+      "class": "dispatchable-product-code",
+      "premise_verified_at_tip": "main.go:171-175 constructs newGuard with zero sources in -serve and newGuard calls WarnUnknownOverrideKeys at construction; guard.go:196 already warns from Check; README.md:72-79 documents startup timing; existing test covers the mixed construction+request path."
+    }
+  ],
+  "gate_results": {
+    "pre_dispatch": "canonical ownership census clean (0 foreign owners, 0 dirty paths); origin/main...HEAD 0/0; base b8c5572"
+  },
+  "ci_state": {
+    "repo": "trouble-agent/guard",
+    "observed": "pending exact-head query at closeout"
+  },
+  "next_action": "launch the README-21 worker from the worktree; verify its seat, commit, gates; merge/ff, judge, close row, push, query exact-head CI",
+  "status": "dispatching"
+}
