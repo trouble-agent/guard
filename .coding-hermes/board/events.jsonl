@@ -361,3 +361,5 @@
 {"id":1794782735157477359,"timestamp":"2026-12-03T12:07:35Z","event_type":"task_created","task_id":"README-21","actor":"foreman","detail":"{\"id\":\"README-21\",\"status\":\"pending\"}"}
 {"id":1794782735157477360,"timestamp":"2026-12-03T12:29:24Z","event_type":"task_updated","task_id":"README-21","actor":"foreman","detail":"{\"status\":\"in_progress\"}"}
 {"id":1794782735157477361,"timestamp":"2026-12-05T04:35:35Z","event_type":"task_created","task_id":"REL-GUARD-015","actor":"foreman","detail":"{\"id\":\"REL-GUARD-015\",\"status\":\"pending\"}"}
+{"id":1794782735157477362,"timestamp":"2026-12-05T04:45:57Z","event_type":"task_created","task_id":"QA-GUARD-010","actor":"foreman","detail":"{\"id\":\"QA-GUARD-010\",\"status\":\"pending\"}"}
+{"id":1794782735157477363,"timestamp":"2026-12-05T04:45:57Z","event_type":"task_created","task_id":"QA-GUARD-011","actor":"foreman","detail":"{\"id\":\"QA-GUARD-011\",\"status\":\"pending\"}"}
