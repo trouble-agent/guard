@@ -207,7 +207,7 @@ declared in the Makefile's `.PHONY` list and runs as `make <target>`:
 
 | Target | What it runs | When you use it |
 |---|---|---|
-| `build` | `go build -ldflags "-X main.version=$(VERSION)" -o bin/guardd ./cmd/guardd`, so `./bin/guardd -version` reports the stamped `VERSION` (default `v0.2.0`) instead of `dev` (`client/` is a library package — only `cmd/guardd` produces a binary) | You want the CLI binary locally |
+| `build` | `go build -ldflags "-X main.version=$(VERSION)" -o bin/guardd ./cmd/guardd`, so `./bin/guardd -version` reports the stamped `VERSION` (default `v0.2.1`) instead of `dev` (`client/` is a library package — only `cmd/guardd` produces a binary) | You want the CLI binary locally |
 | `test` | `go test ./...` | Before every commit |
 | `vet` | `go vet ./...` | Static analysis alongside the tests |
 | `lint` | `golangci-lint run ./...` using the repository's pinned `.golangci.yml` configuration | Style pass before opening a PR |
@@ -670,7 +670,7 @@ Nothing in the pipeline requires touching another layer to grow.
 ```bash
 go build ./...                                   # library + CLI, version "dev"
 go build -ldflags="-s -w" -o bin/guardd ./cmd/guardd   # stripped static binary
-make build                                       # binary with the version stamped: ./bin/guardd -version → guardd v0.2.0
+make build                                       # binary with the version stamped: ./bin/guardd -version → guardd v0.2.1
 ```
 
 ### `-version` — the stamped build version (and why `dev` is not a release build)
@@ -681,7 +681,7 @@ classifier key, or network call — so it is safe for a release-check script or
 a smoke test on a box that has no credentials at all:
 
 ```bash
-./bin/guardd -version                            # guardd v0.2.0
+./bin/guardd -version                            # guardd v0.2.1
 test "$(./bin/guardd -version)" != "guardd dev" || { echo "FATAL: unstamped build"; exit 1; }
 ```
 
@@ -691,7 +691,7 @@ runtime:
 
 | Built by | ldflags injection | `guardd -version` prints |
 |---|---|---|
-| `make build` | `-X main.version=$(VERSION)`, with `VERSION ?= v0.2.0` (`Makefile:2,8`) | `guardd v0.2.0` |
+| `make build` | `-X main.version=$(VERSION)`, with `VERSION ?= v0.2.1` (`Makefile:2,8`) | `guardd v0.2.1` |
 | goreleaser (`.github/workflows/release.yml`) | `-s -w -X main.version={{.Version}}` (`.goreleaser.yaml`) | `guardd 0.2.0` for tag `v0.2.0` — `{{.Version}}` strips the tag's leading `v` |
 | plain `go build` / `go build ./...` / `go run` | none | `guardd dev` |
 

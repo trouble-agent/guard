@@ -50,14 +50,14 @@ printf '%s' "$msg" | ./bin/guardd                    # CLI, stdin
 ```
 
 **`-version` tells you which build you are running, and `dev` is a build
-defect, not a mystery.** The flag prints one line (`guardd v0.2.0`) and exits
+defect, not a mystery.** The flag prints one line (`guardd v0.2.1`) and exits
 0 — it is handled before policy resolution, token resolution, classifier
 construction, and any egress (`cmd/guardd/main.go:154-157`), so it works on a
 box with no `$OPENROUTER_API_KEY`, no `GUARD_TOKEN`, and no network; use it as
 the first line of any release check or deploy smoke test. `main.version` is a
 build-time variable (default `"dev"` at `cmd/guardd/main.go:74`): release
 builds inject it via ldflags — `make build` passes
-`-X main.version=$(VERSION)` (default `v0.2.0`; `grep -n 'VERSION' Makefile`
+`-X main.version=$(VERSION)` (default `v0.2.1`; `grep -n 'VERSION' Makefile`
 shows both the default and the ldflags line, so cite that instead of a line
 number) and goreleaser
 passes `-X main.version={{.Version}}` (`.goreleaser.yaml`) — while a plain

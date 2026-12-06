@@ -6,7 +6,32 @@ in git and cut with goreleaser.
 
 ## [Unreleased]
 
-No changes have been recorded since `v0.2.0` (2026-11-30).
+No changes have been recorded since `v0.2.1` (2026-12-06).
+
+## [0.2.1] - 2026-12-06
+
+Maintenance cut of the work since v0.2.0 (2026-11-30). The version surface
+(Makefile `VERSION`, Python connector version, this entry) was prepared and
+verified by the v0.2.1 cut battery
+(docs/dogfood/2026-12-06-v0.2.1-cut-battery.md); tagging and the GitHub
+Release remain release-lane-owned. No breaking changes.
+
+### Fixed
+
+- Serve mode: the dead-override advisory is deferred to the first Check —
+  live override keys were previously reported inert at startup (README-21).
+- README claims corrected (release version table, tarball contents,
+  serve-mode override warning trigger, new Contents section)
+  (README-17..20).
+
+### Known issues (harness coverage, not product defects)
+
+- QA-GUARD-010: the QA lane's lint-cell FAIL is a golangci-lint parallel-run
+  lock — harness concurrency, not a product defect; the QA-lane pin-move
+  proposal is recorded.
+- QA-GUARD-011: both chaos battery cells remain unverified (agent creation
+  refused: slice-limits swap); root cause and redesign proposal in
+  docs/qa/2026-12-06-chaos-cell-isolation.md.
 
 ## [0.2.0] - 2026-11-30
 
@@ -105,5 +130,6 @@ commit and an undated count goes stale on the next one. No breaking changes.
 ch:trace row=REL-GUARD-006 spec=CHANGELOG.md#unreleased wave=none:serial-worker test=make-docs-check doc=CHANGELOG.md prompt=none:ephemeral-brief evidence=none:worker-acceptance-output witness=none:ephemeral-acceptance verdict=none:foreman-judge commit=none:foreman-commit memory=none:not-written
 ch:trace row=REL-GUARD-011 spec=CHANGELOG.md#unreleased wave=.coding-hermes/waves/guard-foreman-2026-11-15-16-29-26.json#REL-GUARD-011 test=make-docs-check doc=CHANGELOG.md evidence=none:worker-branch witness=none:worker-branch verdict=none:pending-tier2 commit=none:worker-commit memory=none:not-written
 
-[Unreleased]: https://github.com/trouble-agent/guard/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/trouble-agent/guard/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/trouble-agent/guard/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/trouble-agent/guard/compare/v0.1.0...v0.2.0
