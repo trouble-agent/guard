@@ -1,5 +1,6 @@
 {
   "tick_id": "guard-foreman-2026-12-06-02-19-22",
+  "finished_at": "2026-12-06T03:27:43Z",
   "base_sha": "96a28f0e6d66942eaf5a64acc8e6604d886737cf",
   "wave_budget": 12,
   "recovered_wave": {
@@ -16,7 +17,9 @@
       "base_sha": "96a28f0e6d66942eaf5a64acc8e6604d886737cf",
       "model": "morph-kimik31",
       "provider": "morph",
-      "status": "dispatched",
+      "status": "closed",
+      "judge": "pass",
+      "merge": "merged",
       "dispatched_at": "2026-12-06T02:27:25Z",
       "session": "local-52ba568136ee4983623c2d6b0d158bc9261d4518875a2ccad8223e79eab7673f",
       "served_seat": "gpt-6.1-terra@openai-codex (SEAT REMAP - see seat_disclosure)",
@@ -32,7 +35,9 @@
       "base_sha": "96a28f0e6d66942eaf5a64acc8e6604d886737cf",
       "model": "morph-kimik31",
       "provider": "morph",
-      "status": "dispatched",
+      "status": "closed",
+      "judge": "pass",
+      "merge": "merged",
       "dispatched_at": "2026-12-06T02:27:31Z",
       "session": "local-4b916696056b74c2f8a4ffd914de5669da4e945b5050794227aecd1b4b427e27",
       "served_seat": "gpt-6.1-terra@openai-codex (SEAT REMAP - see seat_disclosure)",
@@ -48,7 +53,9 @@
       "base_sha": "96a28f0e6d66942eaf5a64acc8e6604d886737cf",
       "model": "morph-kimik31",
       "provider": "morph",
-      "status": "dispatched",
+      "status": "closed",
+      "judge": "pass",
+      "merge": "merged",
       "dispatched_at": "2026-12-06T02:27:35Z",
       "session": "local-fbd3e07aa4022ffb0558c0ab817ac18638923ec809f0e9d8bff1d619fd9b9cdc",
       "served_seat": "gpt-6.1-terra@openai-codex (SEAT REMAP - see seat_disclosure)",
@@ -87,5 +94,11 @@
     "crashed-wave manifests committed at 96a28f0; ORIG_HEAD recorded proven-stale, preserved"
   ],
   "next_action": "tick complete; REL-GUARD-016 (P1 v0.2.1 cut contract) unblocked by REL-GUARD-015's close - next tick dispatches its version-prep slice; the CUT itself stays owner-gated",
+  "recovery_closeout": {
+    "closed_by": "guard-foreman-2026-12-06-03-25-06 (wave recovery re-delivery)",
+    "reason": "prior tick closed all outcomes in commit 6285634 (2026-12-05 22:18:06 -0500) but wrote no contract finished_at key, so the recovery scanner re-listed the wave. Contract field stamped here after full re-verification from disk.",
+    "re_verification": "ff163a0/5983f33/437e17a all merge-base --is-ancestor origin/main rc=0; committed-tree rows REL-GUARD-015, QA-GUARD-010, QA-GUARD-011, README-21, REVIEW-GUARD-20261205-01 all status=complete with commit_hash matching verdict graded commits; verdicts on disk: 668af133+2ce68810 (REL-GUARD-015 tier1-only PASS @5983f33), 1cd5b11c+eacb3e28 (QA-GUARD-011 tier1-only PASS @5983f33), f78f9e07 (QA-GUARD-010 FULL judged PASS @437e17a), 810abcee+d9d7b49d (README-21), 375d68ba+0f059ffd (REVIEW fold); wave worktrees absent from git worktree list and branches wt/REL-GUARD-015, wt/QA-GUARD-010, wt/QA-GUARD-011 deleted; parity origin/main..HEAD 0/0 before this commit",
+    "sweep_note": "19 older Oct/Nov manifests also lack finished_at (legacy per-leg era); scheduler never re-lists them because their tick rows are terminal - classified inert history, not recovery candidates"
+  },
   "status": "complete"
 }
