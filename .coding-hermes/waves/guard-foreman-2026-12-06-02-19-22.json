@@ -1,0 +1,67 @@
+{
+  "tick_id": "guard-foreman-2026-12-06-02-19-22",
+  "base_sha": "96a28f0e6d66942eaf5a64acc8e6604d886737cf",
+  "wave_budget": 12,
+  "recovered_wave": {
+    "tick_id": "guard-foreman-2026-12-06-02-19-22 closed guard-foreman-2026-12-05-13-55-18",
+    "outcome": "prior wave all-zero-write (4 workers, 0 commits, tip==base 399493c); manifest terminalized and committed at 96a28f0; stale worktrees+branches swept via worktree.sh stale (0 commits vs base proven at sweep); gitreins tasks preserved in_progress"
+  },
+  "workers": [
+    {
+      "task_id": "REL-GUARD-015",
+      "rows": ["REL-GUARD-015"],
+      "worktree": "/home/kara/worktrees/guard-REL-GUARD-015",
+      "branch": "wt/REL-GUARD-015",
+      "base": "origin/main",
+      "base_sha": "96a28f0e6d66942eaf5a64acc8e6604d886737cf",
+      "model": "morph-kimik31",
+      "provider": "morph",
+      "planned_status": "planned",
+      "brief": "STAGED_AT_DISPATCH"
+    },
+    {
+      "task_id": "QA-GUARD-010",
+      "rows": ["QA-GUARD-010"],
+      "worktree": "/home/kara/worktrees/guard-QA-GUARD-010",
+      "branch": "wt/QA-GUARD-010",
+      "base": "origin/main",
+      "base_sha": "96a28f0e6d66942eaf5a64acc8e6604d886737cf",
+      "model": "morph-kimik31",
+      "provider": "morph",
+      "planned_status": "planned",
+      "brief": "STAGED_AT_DISPATCH"
+    },
+    {
+      "task_id": "QA-GUARD-011",
+      "rows": ["QA-GUARD-011"],
+      "worktree": "/home/kara/worktrees/guard-QA-GUARD-011",
+      "branch": "wt/QA-GUARD-011",
+      "base": "origin/main",
+      "base_sha": "96a28f0e6d66942eaf5a64acc8e6604d886737cf",
+      "model": "morph-kimik31",
+      "provider": "morph",
+      "planned_status": "planned",
+      "brief": "STAGED_AT_DISPATCH"
+    }
+  ],
+  "wave_composition": {
+    "ready_rows": 3,
+    "independent_rows": 3,
+    "decision": "wave-3",
+    "reason": "boardctl ready reports exactly 3 dispatchable rows (REL-GUARD-015 P2, QA-GUARD-010 P3, QA-GUARD-011 P3), no depends_on edges among them (verified from canonical rows), disjoint committed deliverables (dated dogfood report / lint-cell proof note / chaos-isolation proof note); battery runs use per-row named bunker agents with a capacity check, so the shared QA-harness seam is negotiated at run time, not a file collision; WAVE_BUDGET=12 admits all 3; wave size = min(3 ready, 12 slots) = 3 per clause 19."
+  },
+  "open_row_classification": [
+    {"id": "REL-GUARD-015", "class": "dispatchable-release-gate-proof", "premise_verified_at_tip": "releng audit 2026-12-05: latest committed battery measured 337890b with 9-path product delta to candidate; row owns the rebind, not the cut"},
+    {"id": "QA-GUARD-010", "class": "dispatchable-harness-proof", "premise_verified_at_tip": "harvest guard-qa-2026-12-05-04-12-19 cells.txt shows lint FAIL rc=2 panic (golangci-lint v2.12.2 built with go1.26 vs go1.27.4 tree); CI v2.15 green at same tree"},
+    {"id": "QA-GUARD-011", "class": "dispatchable-harness-proof", "premise_verified_at_tip": "harvest corr-torn.log/corr-mal.log/ep.log each show only the no-openrouter-key fail-closed block; injected faults never isolated"}
+  ],
+  "gate_results": {
+    "pre_dispatch": "canonical clean at 96a28f0 after residue commit; origin/main...HEAD 0/0 (pushed); ownership gate cleared (ORIG_HEAD proven-stale recorded, wave-manifest residue committed, no live owners, no judge contention at census)"
+  },
+  "ci_state": {
+    "repo": "trouble-agent/guard",
+    "observed": "pending exact-head query at closeout"
+  },
+  "next_action": "update board rows with worktree/branch, stage briefs+launchers, dispatch 3 workers (morph-kimik31/morph), verify seat per worker from state.db session_model_usage, poll worktrees for commits",
+  "status": "planned"
+}
