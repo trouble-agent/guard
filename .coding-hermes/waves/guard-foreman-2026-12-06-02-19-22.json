@@ -16,8 +16,12 @@
       "base_sha": "96a28f0e6d66942eaf5a64acc8e6604d886737cf",
       "model": "morph-kimik31",
       "provider": "morph",
-      "planned_status": "planned",
-      "brief": "STAGED_AT_DISPATCH"
+      "status": "dispatched",
+      "dispatched_at": "2026-12-06T02:27:25Z",
+      "session": "local-52ba568136ee4983623c2d6b0d158bc9261d4518875a2ccad8223e79eab7673f",
+      "served_seat": "gpt-6.1-terra@openai-codex (SEAT REMAP - see seat_disclosure)",
+      "brief": "/home/kara/.hermes/cache/scratch/guard-tick-2026-12-06-02-19-22/REL-GUARD-015-brief.md",
+      "launcher_pid": 3181604
     },
     {
       "task_id": "QA-GUARD-010",
@@ -28,8 +32,12 @@
       "base_sha": "96a28f0e6d66942eaf5a64acc8e6604d886737cf",
       "model": "morph-kimik31",
       "provider": "morph",
-      "planned_status": "planned",
-      "brief": "STAGED_AT_DISPATCH"
+      "status": "dispatched",
+      "dispatched_at": "2026-12-06T02:27:31Z",
+      "session": "local-4b916696056b74c2f8a4ffd914de5669da4e945b5050794227aecd1b4b427e27",
+      "served_seat": "gpt-6.1-terra@openai-codex (SEAT REMAP - see seat_disclosure)",
+      "brief": "/home/kara/.hermes/cache/scratch/guard-tick-2026-12-06-02-19-22/QA-GUARD-010-brief.md",
+      "launcher_pid": 3182287
     },
     {
       "task_id": "QA-GUARD-011",
@@ -40,10 +48,15 @@
       "base_sha": "96a28f0e6d66942eaf5a64acc8e6604d886737cf",
       "model": "morph-kimik31",
       "provider": "morph",
-      "planned_status": "planned",
-      "brief": "STAGED_AT_DISPATCH"
+      "status": "dispatched",
+      "dispatched_at": "2026-12-06T02:27:35Z",
+      "session": "local-fbd3e07aa4022ffb0558c0ab817ac18638923ec809f0e9d8bff1d619fd9b9cdc",
+      "served_seat": "gpt-6.1-terra@openai-codex (SEAT REMAP - see seat_disclosure)",
+      "brief": "/home/kara/.hermes/cache/scratch/guard-tick-2026-12-06-02-19-22/QA-GUARD-011-brief.md",
+      "launcher_pid": 3182716
     }
   ],
+  "seat_disclosure": "DISPATCH requested morph-kimik31@morph (tick-authoritative pair). state.db session_model_usage shows ZERO morph rows for all three sessions (checked 02:30Z); every row is gpt-6.1-terra@openai-codex. The identical 12-05 dispatch also silently served GLM@synthetic->terra, never morph: the lane has produced no usage rows across two dispatches 12h apart = actual lane unavailability, the only sanctioned switch condition. Workers continue on the serving seat (fleet-verified form, live usage at 02:29Z); all board rows and this manifest record the remap.",
   "wave_composition": {
     "ready_rows": 3,
     "independent_rows": 3,
@@ -60,8 +73,8 @@
   },
   "ci_state": {
     "repo": "trouble-agent/guard",
-    "observed": "pending exact-head query at closeout"
+    "observed": "2026-12-06T02:31Z: last 3 runs success incl. exact heads 89066b3 + 96a28f0; no open failures"
   },
-  "next_action": "update board rows with worktree/branch, stage briefs+launchers, dispatch 3 workers (morph-kimik31/morph), verify seat per worker from state.db session_model_usage, poll worktrees for commits",
-  "status": "planned"
+  "next_action": "poll worktrees for commits; verify seats stayed terra@codex; serial merges with gates after each; mint README-21 evidence judge BETWEEN worker load windows (never judge + worker wave concurrently); board closeout, push, exact-head CI",
+  "status": "dispatched"
 }
