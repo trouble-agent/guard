@@ -1,0 +1,81 @@
+{
+  "tick_id": "guard-foreman-2026-12-05-13-55-18",
+  "base_sha": "399493cde7c7d1d94bdaea215819a3b1ae579e4e",
+  "wave_budget": 12,
+  "recovered_wave": {
+    "tick_id": "guard-foreman-2026-12-05-13-55-18 recovered guard-foreman-2026-12-03-12-14-17",
+    "outcome": "README-21 worker was zero-write (0 commits, tip 26eac60 ancestor of main); worktree+branch removed; row requeued; manifest closed with finished_at"
+  },
+  "workers": [
+    {
+      "task_id": "REL-GUARD-015",
+      "rows": ["REL-GUARD-015"],
+      "worktree": "/home/kara/worktrees/guard-REL-GUARD-015",
+      "branch": "wt/REL-GUARD-015",
+      "base": "origin/main",
+      "base_sha": "399493cde7c7d1d94bdaea215819a3b1ae579e4e",
+      "model": "morph-kimik31",
+      "provider": "morph",
+      "brief": "/home/kara/.hermes/cache/scratch/guard-tick-2026-12-05-13-55-18/REL-GUARD-015-brief.md"
+    },
+    {
+      "task_id": "README-21",
+      "rows": ["README-21"],
+      "worktree": "/home/kara/worktrees/guard-README-21",
+      "branch": "wt/README-21",
+      "base": "origin/main",
+      "base_sha": "399493cde7c7d1d94bdaea215819a3b1ae579e4e",
+      "model": "morph-kimik31",
+      "provider": "morph",
+      "brief": "/home/kara/.hermes/cache/scratch/guard-tick-2026-12-05-13-55-18/README-21-brief.md"
+    },
+    {
+      "task_id": "QA-GUARD-010",
+      "rows": ["QA-GUARD-010"],
+      "worktree": "/home/kara/worktrees/guard-QA-GUARD-010",
+      "branch": "wt/QA-GUARD-010",
+      "base": "origin/main",
+      "base_sha": "399493cde7c7d1d94bdaea215819a3b1ae579e4e",
+      "model": "morph-kimik31",
+      "provider": "morph",
+      "brief": "/home/kara/.hermes/cache/scratch/guard-tick-2026-12-05-13-55-18/QA-GUARD-010-brief.md"
+    },
+    {
+      "task_id": "QA-GUARD-011",
+      "rows": ["QA-GUARD-011"],
+      "worktree": "/home/kara/worktrees/guard-QA-GUARD-011",
+      "branch": "wt/QA-GUARD-011",
+      "base": "origin/main",
+      "base_sha": "399493cde7c7d1d94bdaea215819a3b1ae579e4e",
+      "model": "morph-kimik31",
+      "provider": "morph",
+      "brief": "/home/kara/.hermes/cache/scratch/guard-tick-2026-12-05-13-55-18/QA-GUARD-011-brief.md"
+    }
+  ],
+  "wave_composition": {
+    "ready_rows": 4,
+    "independent_rows": 4,
+    "decision": "wave-4",
+    "reason": "boardctl ready reports REL-GUARD-015 (P2), QA-GUARD-010 (P3), QA-GUARD-011 (P3) ready plus README-21 requeued after zero-write recovery; no depends_on edges among them; disjoint file surfaces; WAVE_BUDGET=12 admits all 4."
+  },
+  "open_row_classification": [
+    {"id": "REL-GUARD-015", "class": "dispatchable-product-adjacent", "premise_verified_at_tip": "dogfood report at 337890b has 9-path product delta to candidate; row is the release gate"},
+    {"id": "README-21", "class": "dispatchable-product-code", "premise_verified_at_tip": "warning-timing decision row; prior live corroboration recorded in foreman_note"},
+    {"id": "QA-GUARD-010", "class": "dispatchable-harness", "premise_verified_at_tip": "battery lint cell panics from Go 1.27.4 vs golangci-lint v2.12.2 skew; CI v2.15 green"},
+    {"id": "QA-GUARD-011", "class": "dispatchable-harness", "premise_verified_at_tip": "chaos cells grade OK on no-openrouter-key fail-closed logs only"}
+  ],
+  "gate_results": {
+    "pre_dispatch": "canonical clean at 399493c, origin/main...HEAD 0/0; 4 fresh worktrees at base 399493c; gitreins tasks created+started for all 4"
+  },
+  "ci_state": {
+    "repo": "trouble-agent/guard",
+    "observed": "pending exact-head query at closeout"
+  },
+  "next_action": "poll 4 workers; verify seats (state.db session_model_usage / agent.log API call #1), gates per worktree, serial merges with STALE-BASE check, gitreins task complete per task, board truth, push, CI health",
+  "status": "recovered",
+  "finished_at": "2026-12-06T02:23:00Z",
+  "recovery": {
+    "tick_id": "guard-foreman-2026-12-06-02-19-22",
+    "outcome": "ALL FOUR workers of this wave were ZERO-WRITE: worktrees guard-REL-GUARD-015, guard-README-21, guard-QA-GUARD-010, guard-QA-GUARD-011 each at tip == base 399493c, porcelain clean, 0 commits vs origin/main; no live worker processes; no merge, no gate possible. Cause consistent with the 2026-12-05 gateway session.create outage. Recovery: gitreins tasks for the four rows remain in_progress and are PRESERVED (criteria match current board rows); stale zero-commit worktrees+branches swept via worktree.sh stale; rows REL-GUARD-015/QA-GUARD-010/QA-GUARD-011 re-dispatched by wave guard-foreman-2026-12-06-02-19-22; README-21 routed to verification-only evidence-bound close (implementation 26eac60 already verified live by PM at 11934fd)."
+  }
+}

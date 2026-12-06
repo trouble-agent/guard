@@ -5,7 +5,9 @@
   "workers": [
     {
       "task_id": "README-21",
-      "rows": ["README-21"],
+      "rows": [
+        "README-21"
+      ],
       "worktree": "/home/kara/worktrees/guard-README-21",
       "branch": "wt/README-21",
       "base": "origin/main",
@@ -37,5 +39,10 @@
     "observed": "pending exact-head query at closeout"
   },
   "next_action": "launch the README-21 worker from the worktree; verify its seat, commit, gates; merge/ff, judge, close row, push, query exact-head CI",
-  "status": "dispatching"
+  "status": "recovered",
+  "finished_at": "2026-12-05T14:05:00Z",
+  "recovery": {
+    "tick_id": "guard-foreman-2026-12-05-13-55-18",
+    "outcome": "zero-write worker: 0 commits on wt/README-21 (tip 26eac60, ancestor of main 399493c); nothing to merge; row README-21 requeued pending; worktree+branch removed (no unique content)"
+  }
 }
