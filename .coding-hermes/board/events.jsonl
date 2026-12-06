@@ -367,3 +367,7 @@
 {"id":1794782735157477365,"timestamp":"2026-12-05T14:02:45Z","event_type":"task_updated","task_id":"README-21","actor":"foreman","detail":"{\"status\":\"pending\"}"}
 {"id":1794782735157477366,"timestamp":"2026-12-05T15:47:43Z","event_type":"task_created","task_id":"REVIEW-GUARD-20261205-01","actor":"foreman","detail":"{\"id\":\"REVIEW-GUARD-20261205-01\",\"status\":\"pending\"}"}
 {"id":1794782735157477367,"timestamp":"2026-12-05T20:15:07Z","event_type":"task_updated","task_id":"README-21","actor":"foreman","detail":"{\"status\":\"review\"}"}
+{"id":1794782735157477368,"timestamp":"2026-12-06T02:52:23Z","event_type":"task_completed","task_id":"REL-GUARD-015","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"668af133\"}"}
+{"id":1794782735157477369,"timestamp":"2026-12-06T02:52:46Z","event_type":"task_completed","task_id":"QA-GUARD-011","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"1cd5b11c\"}"}
+{"id":1794782735157477370,"timestamp":"2026-12-06T02:53:07Z","event_type":"task_completed","task_id":"README-21","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"810abcee\"}"}
+{"id":1794782735157477371,"timestamp":"2026-12-06T02:54:09Z","event_type":"task_completed","task_id":"REVIEW-GUARD-20261205-01","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"375d68ba\"}"}

@@ -75,6 +75,16 @@
     "repo": "trouble-agent/guard",
     "observed": "2026-12-06T02:31Z: last 3 runs success incl. exact heads 89066b3 + 96a28f0; no open failures"
   },
-  "next_action": "poll worktrees for commits; verify seats stayed terra@codex; serial merges with gates after each; mint README-21 evidence judge BETWEEN worker load windows (never judge + worker wave concurrently); board closeout, push, exact-head CI",
-  "status": "dispatched"
+  "outcomes": {
+    "REL-GUARD-015": {"state": "closed", "commit": "ff163a0 (rebased+ff of worker f176a42)", "verdict": "668af133 tier1-only PASS; task-complete e21280de PASS", "ci_binding": "run 47597991228 success @ 96a28f0 (foreman-verified)", "residual": "bunker install leg NOT RUN (harness absent from worker PATH), disclosed in report"},
+    "QA-GUARD-011": {"state": "closed", "commit": "5983f33 (rebased+ff of worker 9c023c9)", "verdict": "1cd5b11c tier1-only PASS; task-complete 3b73bcc3 PASS", "residual": "both chaos battery cells honestly UNVERIFIED (agent creation refused: slice-limits swap); harness root cause + redesign proposal recorded in docs/qa/2026-12-06-chaos-cell-isolation.md"},
+    "README-21": {"state": "closed verification-only", "commit": "5983f33 (graded tip; implementation 26eac60 already merged)", "verdict": "810abcee tier1-only PASS; task-complete 3b3481ab PASS", "residual": "none; REVIEW-GUARD-20261205-01 folded closed superseded (375d68ba tier1-only PASS, task-complete be28bc25 PASS)"},
+    "QA-GUARD-010": {"state": "in-flight", "detail": "worker session died mid-turn after staging patched harness copy (~/.hermes/cache/scratch/bunker-qa-guard-010.sh, pin 2.12.2->2.15.0, uncommitted, nothing lost); it HAD launched the battery: agent 8dc63ce5 @ bunker-las-03, launch 02:31:30Z, ttl 4h; orphan adopted by transient collector pid 3242096 (now exited) which synced 3 evidence rows and left the agent intact; battery still running as of 03:45Z; closeout = collect + committed note + row close after battery terminal"}
+  },
+  "reconciliations": [
+    "CAL-cluster stale gitreins record (in_progress, no board row, flagged since 12-03) DELETED: criteria covered by complete rows GUARD-DF-026 (spread quantification) + DOC-32/DOC-32-MERGED (marker repair)",
+    ".gitreins/config.yaml gained guards.hook_timeout=1500 > test_timeout=1200 at source (six consecutive fail-open WARNs this tick)",
+    "crashed-wave manifests committed at 96a28f0; ORIG_HEAD recorded proven-stale, preserved"
+  ],
+  "status": "closing"
 }
