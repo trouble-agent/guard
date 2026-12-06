@@ -371,3 +371,4 @@
 {"id":1794782735157477369,"timestamp":"2026-12-06T02:52:46Z","event_type":"task_completed","task_id":"QA-GUARD-011","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"1cd5b11c\"}"}
 {"id":1794782735157477370,"timestamp":"2026-12-06T02:53:07Z","event_type":"task_completed","task_id":"README-21","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"810abcee\"}"}
 {"id":1794782735157477371,"timestamp":"2026-12-06T02:54:09Z","event_type":"task_completed","task_id":"REVIEW-GUARD-20261205-01","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"375d68ba\"}"}
+{"id":1794782735157477372,"timestamp":"2026-12-06T03:17:15Z","event_type":"task_completed","task_id":"QA-GUARD-010","actor":"foreman","detail":"{\"status\":\"complete\",\"evidence_run_id\":\"f78f9e07\"}"}
