@@ -1,0 +1,29 @@
+{
+  "tick_id": "guard-foreman-2026-10-20-04-07-27-nudge1",
+  "base_sha": "618a7de5f60ad623f8145c29e83a6f2daa20aa53",
+  "wave_budget": 12,
+  "workers": [],
+  "wave_composition": {
+    "ready_rows": 0,
+    "open_rows": 0,
+    "decision": "no-dispatch",
+    "reason": "canonical board (origin/main) holds 162 rows, all status=complete; zero pending/in_progress/review/deferred rows exist, so there is no dispatchable work and no gitreins lifecycle to create."
+  },
+  "open_row_classification": [],
+  "resume_context": {
+    "previous_session": "guard-foreman-2026-10-20-04-07-27 (interrupted: gateway drain_timeout)",
+    "evidence": "git history ends 2026-12-05 23:16:35 -0500 (REL-GUARD-016 closeout); no commits, wave manifests, or gitreins runs dated 2026-12-06..12-08 attributable to a prior session; newest manifest guard-foreman-2026-12-06-02-19-22 carries finished_at and its wave rows verified terminal"
+  },
+  "gate_results": {
+    "pre_dispatch": "canonical ownership census clean (0 foreign exact-cwd owners, porcelain empty, no operation dirs, no index lock; ORIG_HEAD present = historical pointer, stale-benign: mtime 2026-12-05T23:00:42-05:00 content 58a3460 predates later normal commits, recorded not deleted); origin/main...HEAD 0/0 at base 618a7de",
+    "discovery_at_head": "go build ./... PASS; go vet ./... PASS; go test -count=1 ./... 4/4 packages ok; make docs-check PASS (bin v0.2.1); golangci-lint v2.15.0 run ./... 0 issues; govulncheck v1.7.0 ./... no vulnerabilities; host load 11.6 on 16 cores, no judge run attempted"
+  },
+  "ci_state": {
+    "repo": "trouble-agent/guard",
+    "observed": "green: exact-head main 618a7de5f60ad623f8145c29e83a6f2daa20aa53 run 2026-12-06T04:19:43Z conclusion=success; v0.2.1 tag and prep runs success; no failing runs in last 5"
+  },
+  "next_action": "none: board empty, discovery gates and CI green at base; next tick re-census and re-check CI before assuming idle",
+  "status": "complete",
+  "finished_at": "2026-12-08T11:43:41Z",
+  "carrier_note": "board-plane truth only: header refresh (board.jsonl header was stale since 2026-12-02 commit d7d66b4: last_tick 12-02, ticks_total 3, last_commit d7d66b4 while the 12-05 closeouts touched only tasks/events) + this manifest + one audit event; --set-last-commit is intentionally the pre-closeout HEAD 618a7de, the carrier commit lands after the stamp"
+}
