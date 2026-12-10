@@ -1,0 +1,77 @@
+
+=== AUDIT BASE ===
+3d179075bc8b592a5130eb42f1e8c0d0fcc9e948
+porcelain-lines-above (empty = clean)
+ref: refs/heads/main	HEAD
+3d179075bc8b592a5130eb42f1e8c0d0fcc9e948	HEAD
+
+=== GATE: make docs-check (repo verification gate; scope = fenced commands + source anchors) ===
+rc=0
+docs-check: PASS
+gate-scope: docs-check validates fenced README/prose commands and cite anchors; it does not read prose claims.
+
+=== FINDING A: operations.md:142 claims the dead-override advisory fires at startup ===
+142:- A startup line containing `guardd: GUARD: policy ... override key(s) ["..."] not selected by any source seen so far` is expected on a cold start and is not by itself evidence of a mistake. The check runs once at startup, before any request has been seen, so every correctly source-scoped override trips it — including the README Quick Start fixture, whose `webhook` override is live (a `POST /check` with `"source":"webhook"` against that policy returns `effective_block_at: 0.55` and `override_source: "webhook"`). Read the listed keys as "no request with this source has arrived yet", not as an unused or inert key. The operator check is the request, not the log: send one request whose `source` matches the key and confirm the response selects it (`override_source` plus the override's `effective_block_at`/`effective_review_at`). Only if such a request fails to select the override is the key actually wrong; then correct the policy key (override keys must be the exact `Input.Source` values the caller sends, for example `webhook`, never the policy ID) or the requester's `source` field, and restart. The advisory does not change thresholds, verdicts, or fail-closed behavior, and it is not repeated on every request.
+--- source: serve mode builds the Guard with ZERO sources ---
+172:		g = newGuard(classifier, pol)
+128:func newGuard(classifier guard.Classifier, pol guard.Policy, sources ...string) *guard.Guard {
+129-	warnf := func(format string, args ...any) {
+130-		log.Printf("guardd: "+format, args...)
+131-	}
+132-	g := &guard.Guard{Classifier: classifier, Policy: pol, Warnf: warnf}
+133-	if len(sources) > 0 {
+134-		guard.WarnUnknownOverrideKeys(pol, warnf, sources...)
+135-	}
+136-	return g
+137-}
+--- source: CLI mode passes the -source value (advisory runs there) ---
+174:		g = newGuard(classifier, pol, *source)
+--- source: Check re-runs the advisory per request ---
+196:	WarnUnknownOverrideKeys(g.Policy, g.Warnf, in.Source)
+--- README already states the deferred trigger (the two docs disagree) ---
+72:In serve mode the dead-override-key warning fires on the **first `/check`**, not at
+--- live probe log (guardd built from this tip, -serve 127.0.0.1:18768, policy with one webhook override) ---
+guardd: policy loaded from GUARD_POLICY (id "docs-probe", 1 override(s))
+guardd: token loaded from GUARD_TOKEN
+2026/12/10 06:11:12 WARNING: classifier egress is DISABLED; /check will refuse classification because no local classifier is configured
+2026/12/10 06:11:12 guardd listening on 127.0.0.1:18768 (POST /check [X-Operator-Token required], GET /healthz|/health)
+2026/12/10 06:11:37 guardd: GUARD: policy "docs-probe": override key(s) [webhook] not selected by any source seen so far — the override is inert (a typo, or the old policy-ID spelling). Keys are Input.Source values, never policy IDs. Use ValidateOverrideKeys to fail fast.
+
+=== FINDING B: ADOPTION.md says no tag past v0.1.0 exists and @latest is broken ===
+69:usable yet**: `v0.1.0` (the only tag and the only GitHub release) predates both
+162:> **No `v0.1.1` tag exists yet.** `git ls-remote --tags` and `gh release list`
+164:> lists exactly `v0.1.0` — so `@latest` resolves to a client that sends no
+--- tags on the remote ---
+rc=0
+11b37cfa66fd160c219356b13c7b3aba0de14f7d	refs/tags/v0.1.0
+34a8325840761de3afafeec8b51114e73bafb0dc	refs/tags/v0.2.0
+b49e61525aa1504a7b17b309b1efd9f8886a87a5	refs/tags/v0.2.1
+--- proxy.golang.org @v/list ---
+rc=0
+v0.2.1
+v0.1.0
+v0.2.0
+--- GitHub releases ---
+rc=0
+v0.2.1	Latest	v0.2.1	2026-12-06T04:06:39Z
+v0.2.0		v0.2.0	2026-11-30T11:35:29Z
+v0.1.0		v0.1.0	2026-10-02T19:28:24Z
+--- the newest tag DOES carry the token header (client + python connector) ---
+3
+3
+pyproject-at-v0.2.1=yes
+--- the commit ADOPTION pins instead is how far behind v0.2.1? ---
+93
+
+=== OWNERSHIP CENSUS on the PUBLISHED board (origin/main: .coding-hermes/board/tasks.jsonl) ===
+parsed_rows=164
+A_ops_advisory_startup_trigger   hits=4 ids=DOC-29,GUARD-DF-022,DOC-36,DOC-45
+B_adoption_tag_floor             hits=4 ids=REL-GUARD-001,GUARD-DF-001,README-3,DOC-35
+CONTROL_readme                   hits=110 ids=GUARD-001,GUARD-003,GUARD-006,GUARD-007,GUARD-008,REL-GUARD-001,GUARD-DF-001,GUARD-DF-002,GUARD-DF-003,README-1,DOC-1,DOC-2,DOC-3,DOC-4,DOC-5,README-2,README-3,README-4,README-5,README-6,DOC-7,DOC-8,DOC-10,DOC-12,DOC-13,DOC-14,README-7,README-8,DOC-15,DOC-16,DOC-17,DOC-18,DOC-19,DOC-15-R3,DOC-16-R3,DOC-17-R3,REVIEW-GUARD-003,REVIEW-GUARD-004,GUARD-DF-004,GUARD-DF-005,GUARD-DF-006,GUARD-DF-007,GUARD-DF-008,GUARD-DF-009,GUARD-DF-011,GUARD-DF-013,GUARD-DF-015,GUARD-DF-015-R2,README-9,README-10,README-11,README-12,README-13,README-14,README-15,DOC-20,DOC-21,DOC-22,DOC-23,DOC-24,DOC-25,DOC-26,DOC-27,REL-GUARD-003,REVIEW-GUARD-005,DOC-28,README-16,DOC-29,DOC-30,QA-GUARD-README-1,QA-GUARD-006,REL-GUARD-006,REL-GUARD-007,REL-GUARD-008,REL-GUARD-009,QA-GUARD-007,GUARD-DF-018,GUARD-DF-019,GUARD-DF-020,GUARD-DF-008-R2,GUARD-DF-022,DOC-31,REL-GUARD-011,INT-CI-4,DOC-32,GUARD-DF-020-R2,GUARD-DF-023,GUARD-DF-024,DOC-33,DOC-34,DOC-36,DOC-37,DOC-38,GUARD-DF-025,GUARD-DF-026,DOC-40,DOC-41,DOC-42,DOC-43,DOC-44,DOC-20-R2,DOC-46,REL-GUARD-014,README-17,README-18,README-19,README-20,README-21,REL-GUARD-016,REVIEW-GUARD-20261205-01
+CONTROL_override_advisory        hits=17 ids=DOC-6,DOC-15,REVIEW-GUARD-003,GUARD-DF-005,GUARD-DF-007,GUARD-DF-008,GUARD-DF-010,GUARD-DF-011,DOC-24,GUARD-DF-019,GUARD-DF-022,DOC-31,DOC-36,DOC-41,README-19,README-21,REVIEW-GUARD-20261205-01
+CONTROL_v0.2.0                   hits=25 ids=REL-GUARD-001,REL-GUARD-002,README-5,DOC-17,REL-GUARD-003,REL-GUARD-004,REL-GUARD-005,REL-GUARD-006,REL-GUARD-007,REL-GUARD-008,REL-GUARD-009,REL-GUARD-010,REL-GUARD-011,REL-GUARD-012,REL-GUARD-013,GUARD-DF-023,GUARD-DF-024,DOC-39,DOC-20-R2,GUARD-DF-009-R2,REL-GUARD-014,README-17,README-18,REL-GUARD-015,REL-GUARD-016
+CONTROL_v0.2.1                   hits=2 ids=REL-GUARD-015,REL-GUARD-016
+open_or_nonterminal=2 ids=QA-GUARD-011-R2,QA-GUARD-012
+
+=== SCOPE EXCLUSIONS ===
+docs/dogfood/, docs/audits/, docs/parity-audit-*, docs/release-readiness-* are dated records: read for context, not audited as current-shape prose.
