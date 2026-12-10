@@ -1,0 +1,77 @@
+BASE: b266fbaf5525c0c9a5fa628d72cf9f1d987f9bcd
+
+COMMAND: sed -n 460,476p README.md
+The `/check` request contract — the exact status for every rejection — is
+tabulated in [connectors/README.md#http-contract](connectors/README.md#http-contract)
+and implemented in `newHandler` (`cmd/guardd/main.go:252-285`). There are five
+outcomes, checked in this order, and each reveals nothing about the stages
+after it:
+
+- `401` — missing or wrong `X-Operator-Token`; checked before the method and
+  before the body is read (`main.go:255-257`).
+- `405` — any method other than `POST`, body `POST only` (`main.go:259-261`).
+- `400` — a malformed or truncated JSON body, body `bad request: <parse
+  error>` (`main.go:273-275`).
+- `400` — JSON that decodes but carries an empty `content`, body `content is
+  required` (`main.go:277-279`).
+- `413` — a request body over the **8 MiB (8,388,608-byte)** HTTP body cap,
+  body `request body exceeds 8 MiB (8388608 bytes)` (`main.go:269-271`, read
+  through a `LimitReader` of cap+1 at `main.go:264`). A body of exactly 8 MiB
+  is accepted; the first byte over it is a `413`, not a JSON error.
+
+COMMAND: sed -n 259,276p cmd/guardd/main.go
+		if r.Method != http.MethodPost {
+			http.Error(w, "POST only", http.StatusMethodNotAllowed)
+			return
+		}
+		var in guard.Input
+		body, err := io.ReadAll(io.LimitReader(r.Body, maxBodyBytes+1))
+		if err != nil {
+			http.Error(w, "bad request: "+err.Error(), http.StatusBadRequest)
+			return
+		}
+		if len(body) > maxBodyBytes {
+			http.Error(w, "request body exceeds 8 MiB (8388608 bytes)", http.StatusRequestEntityTooLarge)
+			return
+		}
+		if err := json.NewDecoder(bytes.NewReader(body)).Decode(&in); err != nil {
+			http.Error(w, "bad request: "+err.Error(), http.StatusBadRequest)
+			return
+		}
+
+COMMAND: python3 .coding-hermes/evidence/guard-ops-2026-12-10-13-29-05/probe_http_order.py http://127.0.0.1:18981 <test-token>
+ARM: over-cap AND malformed (8388609 bytes of 'x')
+  status=413 body='request body exceeds 8 MiB (8388608 bytes)'
+ARM: under-cap malformed (16 bytes of 'x')
+  status=400 body="bad request: invalid character 'x' looking for beginning of value"
+ARM: valid JSON, empty content
+  status=400 body='content is required'
+ARM: GET /check with valid token (wrong method)
+  status=405 body='POST only'
+ARM: wrong token, over-cap body
+  status=EXC body='URLError: <urlopen error [Errno 104] Connection reset by peer>'
+ARM: wrong token, small body
+  status=401 body='unauthorized: missing or invalid X-Operator-Token'
+ARM: GET /healthz (no token)
+  status=200 body='{"status":"ok","egress_enabled":false}'
+ARM: GET /health (no token)
+  status=200 body='{"status":"ok","egress_enabled":false}'
+probe exit=0
+
+COMMAND: sed -n 137,146p README.md
+## Install (released binaries)
+
+Tagged releases ship static Linux binaries built by
+`.github/workflows/release.yml` (GoReleaser). See GitHub Releases for tagged
+versions: https://github.com/trouble-agent/guard/releases (latest:
+[v0.2.0](https://github.com/trouble-agent/guard/releases/tag/v0.2.0),
+published 2026-11-30; first:
+[v0.1.0](https://github.com/trouble-agent/guard/releases/tag/v0.1.0),
+published 2026-10-02). Both releases share the asset names
+`guard-linux-amd64.tar.gz`, `guard-linux-arm64.tar.gz`, and `checksums.txt`.
+
+COMMAND: gh release list -R trouble-agent/guard --limit 5
+v0.2.1	Latest	v0.2.1	2026-12-06T04:06:39Z
+v0.2.0		v0.2.0	2026-11-30T11:35:29Z
+v0.1.0		v0.1.0	2026-10-02T19:28:24Z
+gh exit=0
