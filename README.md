@@ -69,13 +69,13 @@ JSON
 GUARD_TOKEN=s3cr3t GUARD_POLICY=policy.json ./guardd -serve :8768 # serve with per-source overrides
 ```
 
-In serve mode the dead-override-key warning fires on the **first `/check`**, not at
-startup: `-serve` builds its guard with zero sources and deliberately defers the
-advisory until request traffic shows which override keys are actually selected.
-A key no request ever sends is then named once, e.g. `override key(s) [webhook]
-not selected by any source seen so far — the override is inert`. For the fixture
-above the first `/check` carrying `"source": "webhook"` selects the override
-normally (`effective_block_at: 0.55`), so the warning never fires for `webhook`.
+In serve mode the dead-override-key advisory is evaluated starting with the first
+`/check`, not at startup: `-serve` builds its guard with zero sources. A key not
+selected by that request can be named once, e.g. `override key(s) [webhook]
+not selected by any source seen so far — the override is inert`, even if a later
+request selects it. For the fixture above, a first `/check` carrying
+`"source": "webhook"` selects the override normally (`effective_block_at: 0.55`)
+and does not warn about that key. CLI mode evaluates `-source` at startup.
 
 **First run with no key — this is the expected, correct (fail-closed) result**
 
