@@ -392,3 +392,4 @@
 {"id":1794782735157477391,"timestamp":"2026-12-11T16:04:22Z","event_type":"task_updated","task_id":"QA-GUARD-012","actor":"foreman","detail":"{\"status\":\"pending\"}","tick_number":null}
 {"id":1794782735157477392,"timestamp":"2026-12-11T16:04:53Z","event_type":"task_updated","task_id":"DOC-48","actor":"foreman","detail":"{\"status\":\"pending\"}","tick_number":null}
 {"id":1794782735157477393,"timestamp":"2026-12-11T16:05:00Z","event_type":"task_updated","task_id":"QA-GUARD-011-R2","actor":"foreman","detail":"{\"status\":\"pending\"}","tick_number":null}
+{"id":1794782735157477394,"timestamp":"2026-12-11T16:25:28Z","event_type":"task_created","task_id":"REL-GUARD-017","actor":"foreman","detail":"{\"id\":\"REL-GUARD-017\",\"status\":\"pending\"}","tick_number":null}
