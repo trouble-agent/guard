@@ -1,0 +1,53 @@
+{
+  "scheduler_tick_id": "guard-foreman-2026-12-11-10-09-44",
+  "created_at": "2026-12-11T10:30:00Z",
+  "workdir": "/home/kara/trouble-agent/guard",
+  "wave_budget": 12,
+  "worker_model": "gpt-6.2-astra",
+  "worker_provider": "openai-codex",
+  "base": "origin/main@0809451",
+  "dispatched": [
+    {
+      "task_id": "DOC-47",
+      "worktree": "/home/kara/worktrees/guard-DOC-47",
+      "branch": "wt/DOC-47",
+      "base_sha": "0809451",
+      "paths": ["docs/operations.md", "README.md:72-75"]
+    },
+    {
+      "task_id": "DOC-35-R2",
+      "worktree": "/home/kara/worktrees/guard-DOC-35-R2",
+      "branch": "wt/DOC-35-R2",
+      "base_sha": "0809451",
+      "paths": ["docs/ADOPTION.md"]
+    },
+    {
+      "task_id": "DOC-49",
+      "worktree": "/home/kara/worktrees/guard-DOC-49",
+      "branch": "wt/DOC-49",
+      "base_sha": "0809451",
+      "paths": ["README.md:139-146"]
+    }
+  ],
+  "foreman_direct": [
+    {
+      "task_id": "QA-GUARD-011-R2",
+      "worktree": "/home/kara/worktrees/guard-QA-GUARD-011-R2",
+      "branch": "wt/QA-GUARD-011-R2",
+      "note": "Stranded worker commit 4c3473a already implements the repo-local probe arm; foreman verified probes+tests green and grades it. No re-dispatch."
+    },
+    {
+      "task_id": "QA-GUARD-012",
+      "worktree": null,
+      "branch": null,
+      "note": "Harness-side partial-pin fix in ~/.hermes/scripts/bunker-qa.sh; staged+probe-proved, applied with sha backup. No repo diff, no worktree."
+    }
+  ],
+  "held_back": [
+    {
+      "task_id": "DOC-48",
+      "reason": "File seam: DOC-48 and DOC-49 both edit README.md; one README row per wave to avoid same-path merge contention. DOC-49 picked (older mechanism, published-release claim); DOC-48 queued next wave."
+    }
+  ],
+  "merge_deferred": "Local main is ahead-1 (fea4482 board harvest, superseded by origin DOC-49) / behind-4; git reset --hard to drop it was consent-gated and timed out. Branch merges and the origin board update are deferred until that drop is approved; branches are pushed instead."
+}
