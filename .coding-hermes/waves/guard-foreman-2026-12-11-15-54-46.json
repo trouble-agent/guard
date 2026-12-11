@@ -1,0 +1,13 @@
+{
+  "wave_id": "guard-foreman-2026-12-11-15-54-46",
+  "repo": "/home/kara/trouble-agent/guard",
+  "worker_model": "z-ai/glm-5.3-flashx",
+  "worker_provider": "commandcode-2",
+  "rows": [
+    {"id":"QA-GUARD-011-R2","status":"pending","worktree":"/home/kara/worktrees/guard-QA-GUARD-011-R2","branch":"wt/QA-GUARD-011-R2","commit":"5c9818e","merged":"8daf9e2","residual":"Policy corruption probes merged; literal corpus criterion and clean-agent arm unverified; judge 5ba522d3 tier-2 ungraded due 429."},
+    {"id":"QA-GUARD-012","status":"pending","worktree":"/home/kara/worktrees/guard-QA-GUARD-012","branch":"wt/QA-GUARD-012","commit":"e1bb7ab394969c27e9814b695b9d72dd2bcf379e","residual":"Worker served unauthorized gpt-6.1-terra@openai-codex. Preserved, not merged or judged."},
+    {"id":"DOC-48","status":"pending","worktree":"/home/kara/worktrees/guard-DOC-48","branch":"wt/DOC-48","commit":"4c3e2787c123a005323f2ae857bae3f1ea2478c7","residual":"Worker served unauthorized gpt-6.1-terra@openai-codex. Preserved, not merged or judged."}
+  ],
+  "independence":"No depends_on edges; .qa/, .github/workflows/ci.yml, and README.md.",
+  "wave_budget":12
+}
