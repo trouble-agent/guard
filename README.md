@@ -139,8 +139,8 @@ message in ──▶ normalise ──▶ classify ──▶ policy ──▶ rou
 Tagged releases ship static Linux binaries built by
 `.github/workflows/release.yml` (GoReleaser). See GitHub Releases for tagged
 versions: https://github.com/trouble-agent/guard/releases (latest:
-[v0.2.0](https://github.com/trouble-agent/guard/releases/tag/v0.2.0),
-published 2026-11-30; first:
+[v0.2.1](https://github.com/trouble-agent/guard/releases/tag/v0.2.1),
+published 2026-12-06; first:
 [v0.1.0](https://github.com/trouble-agent/guard/releases/tag/v0.1.0),
 published 2026-10-02). Both releases share the asset names
 `guard-linux-amd64.tar.gz`, `guard-linux-arm64.tar.gz`, and `checksums.txt`.
